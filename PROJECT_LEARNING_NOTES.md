@@ -25,6 +25,8 @@ We initialized a separate Git repository and added DVC pointers for the source C
 
 **Why:** Git keeps code and small metadata manageable; DVC pointers identify larger datasets; MLflow makes model comparisons inspectable. A pointer alone does not share the data: a fresh clone also needs the CSVs or access to a configured DVC remote.
 
+We published the project on GitHub. The classifier is larger than GitHub's regular per-file limit, so its file, the history lookup, and larger adapter files use Git LFS. A fresh Codespace needs the LFS files; the public Qwen base model is downloaded separately. Git LFS storage and downloads count toward the owner's quota.
+
 Important project files:
 
 - [Configuration](configs/config.yaml)
@@ -103,13 +105,21 @@ We did not use the test set to pick a threshold. As noted above, the test period
 
 The forest uses class weighting, and its displayed probability has not been demonstrated to be calibrated. Treat it as a model score, not a verified real-world chance.
 
-## 8. The LLM interface
+## 8. The language model and app
 
-The intended flow is: user description → feature extraction → validation and historical lookup → trained model → conversational explanation. The project includes a Nebius-compatible API path and a deterministic fallback when the API key is absent.
+The flow is: user description → feature extraction → validation and historical lookup → trained classifier → result. The app supports a Nebius-compatible API, a deterministic fallback, and a separately fine-tuned local language model.
 
-**Why separate the two models:** the LLM provides the language interface; the trained classifier supplies the prediction. The LLM should not invent missing information or determine an athlete's medal outcome independently.
+**Why separate the models:** the language model extracts athlete details; the Random Forest makes the medal prediction. The LLM does not improve the classifier's measured F1. Local-mode explanations are deterministic templates, not LLM-generated explanations.
 
-We verified a local prediction using the fallback parser. A live Nebius call and the complete deployment were not established by that check. Before relying on the app, verify API credentials, input validation, exact region/event matching, and behavior on ambiguous or out-of-range values. The previous demonstration used values that did not match the historical lookup and received zero history rates, so it was a smoke test rather than evidence of high-quality predictions.
+You asked for a separately trained LLM. We adapted the existing **Qwen2.5-0.5B-Instruct** model using a LoRA adapter on an Intel Arc GPU; this is fine-tuning, not training a language model from scratch. Training used 384 synthetic examples and 96 optimizer steps. The revised adapter extracted all fields correctly on a small held-out templated set, but a conversational check missed stated details. This narrow evaluation does not establish real-world reliability.
+
+An earlier adapter invented details for an incomplete question. To reduce that risk, local mode now shows an editable JSON review form and requires confirmation before the classifier runs. The fine-tuned model can still make mistakes, so the review is important. A live Nebius call was not verified by the earlier fallback smoke test.
+
+**Your usability suggestions:** a question using feet-and-inches, pounds, a hometown, a sprint, and national competition results exposed missing-field errors. We added recognition for common height and weight shorthand, a way to interpret an explicit Olympic debut, and limited recognition of a 100-meter dash. A US hometown may be interpreted as `USA`, but this is not proof of the country represented. The required city is the Olympic host city, not the athlete's hometown; year and season must also be supplied. National medals do not count as Olympic medals, and race times and national results are not inputs to the classifier.
+
+We also added an in-app guide describing each required field and selectable fictional examples for the dataset's historical event labels. The examples use historical Games and host cities; some events are no longer contested. The fallback parser was checked against every example, and representative examples were checked with the fine-tuned model. That does not guarantee every language-model extraction will be correct.
+
+**Codespace tradeoff:** inference can run on a CPU when Intel XPU is unavailable, but it may be slow and use substantial memory. The project uses Python 3.11; some pinned dependencies lack Python 3.14 wheels. The [README](README.md) contains setup and run instructions.
 
 ## 9. Balancing test requirements and runtime
 
@@ -142,7 +152,7 @@ The reduced suite passed locally: **5 tests passed**. The previously observed ru
 2. Design rolling, chronological validation across several Games, keeping a new final period or dataset unseen until selection is complete.
 3. Compare models on F1, precision, recall, calibration, and relevant sport or region subgroups.
 4. Validate the LLM interface with real provider responses and difficult inputs; do not send secrets to the repository.
-5. Configure a shareable DVC remote, verify a fresh clone, and create the public repository and demo required by the capstone.
+5. Configure a shareable DVC remote, verify a fresh clone with data, and create the demo required by the capstone.
 6. Review the complete assignment rubric for requirements beyond the test counts.
 
 For project-specific commands and the current configuration, see [README.md](README.md).

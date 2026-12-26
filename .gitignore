@@ -5,6 +5,7 @@ __pycache__/
 venv/
 .env
 *.py[cod]
+/PROJECT_LEARNING_NOTES.md
 /data/raw/*.csv
 /data/processed/*
 !/data/processed/history_lookup.csv

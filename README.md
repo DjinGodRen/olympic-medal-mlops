@@ -45,7 +45,7 @@ For LLM-free testing, leave `NEBIUS_API_KEY` unset. The interface will use a det
 
 The project also supports a separately fine-tuned **Qwen2.5-0.5B-Instruct** model using a LoRA adapter on an Intel XPU. It is an adaptation of an existing open model, not an LLM trained from scratch. The adapter is trained to extract athlete features from synthetic questions generated locally from the training split; it does not train the medal classifier or improve the classifier's F1. Local-mode explanations are deterministic templates, not responses fine-tuned for explanation.
 
-On this machine, training used the Intel Arc 140V GPU, 384 synthetic training examples, and 96 optimizer steps. The examples include complete and incomplete athlete descriptions. The base model and generated adapter are excluded from Git. The model is evaluated separately on synthetic examples derived from the validation split; see `reports/llm_extraction_metrics.json` after running the evaluation. A tiny templated evaluation does not establish reliability on conversational queries, missing values, or unseen formats. An earlier adapter invented details for an incomplete question. In local mode, the application therefore requires you to review and confirm the extracted fields before it calls the medal classifier.
+On this machine, training used the Intel Arc 140V GPU, 384 synthetic training examples, and 96 optimizer steps. The examples include complete and incomplete athlete descriptions. The trained adapter is included in Git; the public base model is downloaded separately. The model is evaluated separately on synthetic examples derived from the validation split; see `reports/llm_extraction_metrics.json` after running the evaluation. A tiny templated evaluation does not establish reliability on conversational queries, missing values, or unseen formats. An earlier adapter invented details for an incomplete question. In local mode, the application therefore requires you to review and confirm the extracted fields before it calls the medal classifier.
 
 The revised adapter extracted all fields correctly on 16 of 16 held-out **templated** examples. This is a narrow smoke test, not a measure of real-world accuracy. In a separate conversational check, it identified the athlete's age but failed to extract the stated sport and country, so it asked for them again. Expect omissions or invented details, and correct the review form. The full recorded metrics are summarized below.
 
@@ -68,6 +68,24 @@ OLYMPIC_LLM_PYTHON=C:\path\to\olympic-medal-mlops\.venv-llm\Scripts\python.exe
 ```
 
 Then start Streamlit using the application's environment (`streamlit run src/app.py`). It invokes the local language model using the separate Python environment. After extraction, correct the displayed JSON and click **Confirm details and predict**; no local-mode prediction runs before confirmation. Local inference needs the adapter and the base model and can take over a minute per request on this machine. The saved medal classifier was trained with scikit-learn 1.9.1, so that version is pinned for compatible loading. Only load model files from trusted sources.
+
+### GitHub Codespaces (CPU)
+
+The classifier, history lookup, and fine-tuned adapter are provided through Git and Git LFS. In an existing Codespace, pull the latest commit and LFS files, then use Python 3.11:
+
+```bash
+git pull
+git lfs install --local
+git lfs pull
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt -r requirements-llm-cpu.txt
+export OLYMPIC_LLM_BACKEND=local
+export OLYMPIC_LLM_PYTHON="$(command -v python)"
+streamlit run src/app.py
+```
+
+The first request downloads the Qwen base model. Inference uses the CPU when an Intel XPU is unavailable, can consume substantial memory and CPU, and may take several minutes; it starts a new model process for each request. The extracted fields still require review. The CPU settings are for inference only; training still requires Intel XPU. LFS storage and downloads count toward the repository owner's GitHub quota.
 
 ## DVC
 

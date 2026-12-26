@@ -17,18 +17,18 @@ def load_model(config, root):
     adapter = root / config["adapter_path"]
     if not (adapter / "adapter_config.json").exists():
         raise FileNotFoundError(f"Trained language adapter not found: {adapter}. Run src/train_llm.py first.")
-    if not torch.xpu.is_available():
-        raise RuntimeError("Intel XPU is unavailable; verify the GPU driver and PyTorch installation.")
+    device = "xpu" if torch.xpu.is_available() else "cpu"
+    dtype = torch.float16 if device == "xpu" else torch.float32
     tokenizer = AutoTokenizer.from_pretrained(adapter)
-    model = AutoModelForCausalLM.from_pretrained(config["base_model"], torch_dtype=torch.float16)
-    model = PeftModel.from_pretrained(model, adapter).to("xpu")
+    model = AutoModelForCausalLM.from_pretrained(config["base_model"], torch_dtype=dtype)
+    model = PeftModel.from_pretrained(model, adapter).to(device)
     model.eval()
     return model, tokenizer
 
 
 def generate(messages, config, model, tokenizer):
     prompt = tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
-    inputs = tokenizer(prompt, return_tensors="pt").to("xpu")
+    inputs = tokenizer(prompt, return_tensors="pt").to(model.device)
     with torch.inference_mode():
         output = model.generate(
             **inputs,

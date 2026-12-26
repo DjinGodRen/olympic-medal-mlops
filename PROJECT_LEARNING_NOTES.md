@@ -21,7 +21,7 @@ The configured preparation keeps a reproducible sample of up to 120,000 records 
 
 ## 3. Project organization and reproducibility
 
-We initialized a separate Git repository and added DVC pointers for the source CSVs. The data and generated models are excluded from Git. A YAML configuration holds paths, split boundaries, and experiment settings. MLflow records experiments, including metrics and model artifacts.
+We initialized a separate Git repository and added DVC pointers for the source CSVs. The raw data and most generated models are excluded from Git; the selected classifier, history lookup, and fine-tuned language adapter are published using Git and Git LFS. A YAML configuration holds paths, split boundaries, and experiment settings. MLflow records experiments, including metrics and model artifacts.
 
 **Why:** Git keeps code and small metadata manageable; DVC pointers identify larger datasets; MLflow makes model comparisons inspectable. A pointer alone does not share the data: a fresh clone also needs the CSVs or access to a configured DVC remote.
 

@@ -22,6 +22,17 @@ def load_config(path: str | Path) -> dict:
         return yaml.safe_load(handle)
 
 
+def build_event_examples(frame: pd.DataFrame) -> pd.DataFrame:
+    columns = ["Event", "Sport", "Year", "Season", "City", "Sex"]
+    examples = frame[columns].dropna().sort_values(
+        ["Event", "Year"], ascending=[True, False], kind="stable"
+    )
+    examples = examples.drop_duplicates("Event").reset_index(drop=True)
+    if set(frame["Event"].dropna()) != set(examples["Event"]):
+        raise ValueError("Some events have no complete example metadata.")
+    return examples
+
+
 def build_history_lookup(
     frame: pd.DataFrame,
     noc_regions: pd.DataFrame | None = None,
@@ -246,6 +257,9 @@ def main() -> None:
     drop_columns = [column for column in config["data"]["drop_columns"] if column in cleaned.columns]
     output_dir.mkdir(parents=True, exist_ok=True)
     history_lookup.to_csv(output_dir / "history_lookup.csv", index=False)
+    event_examples_path = root / config["paths"]["event_examples"]
+    event_examples_path.parent.mkdir(parents=True, exist_ok=True)
+    build_event_examples(frame).to_csv(event_examples_path, index=False)
     for split_name, split in (("train", train), ("validation", validation), ("test", test)):
         split.drop(columns=[column for column in drop_columns if column in split.columns]).to_csv(
             output_dir / f"{split_name}.csv", index=False

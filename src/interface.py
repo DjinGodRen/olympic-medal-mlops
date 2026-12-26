@@ -7,6 +7,7 @@ import re
 import json
 import math
 import subprocess
+from collections.abc import Mapping
 from pathlib import Path
 
 import joblib
@@ -21,6 +22,16 @@ REQUIRED_FIELDS = (
     "Sex", "Age", "Height", "Weight", "Region", "Year", "Season",
     "City", "Sport", "Event", "PriorAthleteMedals", "PriorGamesParticipated",
 )
+
+
+def make_example_question(event: Mapping[str, object]) -> str:
+    return (
+        "Can this athlete win a medal? "
+        f"sex {event['Sex']}; age 24; height 175 cm; weight 70 kg; "
+        f"region USA; year {event['Year']}; season {event['Season']}; "
+        f"city {event['City']}; sport \"{event['Sport']}\"; "
+        f"event \"{event['Event']}\"; prior Olympic medals 0; prior Olympic Games 0."
+    )
 
 
 def parse_athlete_query(text: str) -> dict:
@@ -39,7 +50,10 @@ def parse_athlete_query(text: str) -> dict:
         "PriorAthleteMedals": None,
         "PriorGamesParticipated": None,
     }
-    if re.search(r"\b(female|woman|women|girl)\b", lowered):
+    labeled_sex = re.search(r"\bsex\s+([mf])\b", lowered)
+    if labeled_sex:
+        data["Sex"] = labeled_sex.group(1).upper()
+    elif re.search(r"\b(female|woman|women|girl)\b", lowered):
         data["Sex"] = "F"
     elif re.search(r"\b(male|man|men|boy)\b", lowered):
         data["Sex"] = "M"
@@ -47,7 +61,7 @@ def parse_athlete_query(text: str) -> dict:
         ("Age", r"(?:age|aged)\s*(?:of\s*)?(\d{1,2})"),
         ("Height", r"height\s*(?:of\s*)?(\d{3}(?:\.\d+)?)\s*(?:cm)?"),
         ("Weight", r"weight\s*(?:of\s*)?(\d{2,3}(?:\.\d+)?)\s*(?:kg)?"),
-        ("Year", r"(?:year|in)\s*(19\d{2}|20\d{2})"),
+        ("Year", r"(?:year|in)\s*(18\d{2}|19\d{2}|20\d{2}|2100)\b"),
         ("PriorAthleteMedals", r"(?:previous|prior|past)\s+(?:olympic\s+)?medals?\s*(?:of|:)?\s*(\d+)"),
         ("PriorGamesParticipated", r"(?:previous|prior|past)\s+(?:olympic\s+)?games?\s*(?:of|:)?\s*(\d+)"),
     ):
@@ -61,16 +75,22 @@ def parse_athlete_query(text: str) -> dict:
     season_match = re.search(r"\b(summer|winter)\b", lowered)
     if season_match:
         data["Season"] = season_match.group(1).title()
-    sport_match = re.search(r"\b(athletics|swimming|gymnastics|basketball|cycling|running|boxing|football|tennis|skiing)\b", lowered)
-    if sport_match:
-        data["Sport"] = sport_match.group(1).title()
+    labeled_sport = re.search(r'\bsport\s+"([^"]+)"', text, re.IGNORECASE)
+    if labeled_sport:
+        data["Sport"] = labeled_sport.group(1).strip()
+    else:
+        sport_match = re.search(r"\b(athletics|swimming|gymnastics|basketball|cycling|running|boxing|football|tennis|skiing)\b", lowered)
+        if sport_match:
+            data["Sport"] = sport_match.group(1).title()
     region_match = re.search(r"(?:region|country|nation)\s+(?:is\s+)?([A-Za-z][A-Za-z .'-]*)", text)
     if region_match:
         data["Region"] = region_match.group(1).strip().rstrip(".")
     city_match = re.search(r"(?:city|hosted in|held in)\s+(?:is\s+)?([A-Za-z][A-Za-z .'-]*)", text)
     if city_match:
         data["City"] = city_match.group(1).strip().rstrip(".")
-    event_match = re.search(r"(?:event|competing in)\s+(?:is\s+)?([A-Za-z0-9][A-Za-z0-9 .'-]*)", text)
+    event_match = re.search(r'\b(?:event|competing in)\s+(?:is\s+)?"([^"]+)"', text, re.IGNORECASE)
+    if event_match is None:
+        event_match = re.search(r"(?:event|competing in)\s+(?:is\s+)?([A-Za-z0-9][A-Za-z0-9 .'-]*)", text)
     if event_match:
         data["Event"] = event_match.group(1).strip().rstrip(".")
     return data

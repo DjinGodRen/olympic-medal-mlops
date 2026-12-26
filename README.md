@@ -187,6 +187,8 @@ The user supplies an athlete description in plain English, including prior Olymp
 
 Missing fields produce a clarification request. Out-of-scope questions, such employment or medical questions, are rejected. Ambiguous or invalid numeric values should be corrected by clarifying questions rather than sent as predictions.
 
+In the app, open **Required details and event examples** for descriptions of every input and a selectable fictional question for each historical event in the dataset. Examples use a historical Games and host city, not necessarily a currently contested event. Review extracted values before predicting. The tracked `data/event_examples.csv` catalog is rebuilt from the raw dataset by preprocessing; the model does not use race times or non-Olympic results.
+
 ## Testing
 
 ```powershell
@@ -204,7 +206,7 @@ The suite contains **eight tests**: four preprocessing, two model, and two inter
 7. Natural-language parsing and invalid or out-of-scope inputs.
 8. Historical lookup, local extraction, and the confirmation requirement.
 
-The eight current tests run independently and do not load the published model files or make LLM API calls. One local run passed in **3.55 seconds**, compared with **3.48 seconds** for the previous five-test suite on the same machine. These single-run timings are not guarantees; CI dependency installation and imports also contribute to startup time.
+The eight current tests run independently and do not load the published model files or make LLM API calls. One local run passed in **4.45 seconds**, compared with **3.48 seconds** for the previous five-test suite on the same machine. These single-run timings are not guarantees; CI dependency installation and imports also contribute to startup time.
 
 ## Repository structure
 

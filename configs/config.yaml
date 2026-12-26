@@ -3,6 +3,7 @@ paths:
   noc_regions: data/raw/noc_regions.csv
   processed_dir: data/processed
   history_lookup: data/processed/history_lookup.csv
+  event_examples: data/event_examples.csv
   model: models/olympic_medal_model.joblib
   metrics: reports/metrics.json
   experiment_comparison: reports/experiment_comparison.csv

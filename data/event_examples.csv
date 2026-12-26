@@ -1,0 +1,766 @@
+Event,Sport,Year,Season,City,Sex
+Aeronautics Mixed Aeronautics,Aeronautics,1936,Summer,Berlin,M
+Alpine Skiing Men's Combined,Alpine Skiing,2014,Winter,Sochi,M
+Alpine Skiing Men's Downhill,Alpine Skiing,2014,Winter,Sochi,M
+Alpine Skiing Men's Giant Slalom,Alpine Skiing,2014,Winter,Sochi,M
+Alpine Skiing Men's Slalom,Alpine Skiing,2014,Winter,Sochi,M
+Alpine Skiing Men's Super G,Alpine Skiing,2014,Winter,Sochi,M
+Alpine Skiing Women's Combined,Alpine Skiing,2014,Winter,Sochi,F
+Alpine Skiing Women's Downhill,Alpine Skiing,2014,Winter,Sochi,F
+Alpine Skiing Women's Giant Slalom,Alpine Skiing,2014,Winter,Sochi,F
+Alpine Skiing Women's Slalom,Alpine Skiing,2014,Winter,Sochi,F
+Alpine Skiing Women's Super G,Alpine Skiing,2014,Winter,Sochi,F
+Alpinism Mixed Alpinism,Alpinism,1936,Summer,Berlin,M
+"Archery Men's Au Chapelet, 33 metres",Archery,1900,Summer,Paris,M
+"Archery Men's Au Chapelet, 50 metres",Archery,1900,Summer,Paris,M
+"Archery Men's Au Cordon Dore, 33 metres",Archery,1900,Summer,Paris,M
+"Archery Men's Au Cordon Dore, 50 metres",Archery,1900,Summer,Paris,M
+Archery Men's Championnat Du Monde,Archery,1900,Summer,Paris,M
+Archery Men's Continental Style,Archery,1908,Summer,London,M
+Archery Men's Double American Round,Archery,1904,Summer,St. Louis,M
+Archery Men's Double York Round,Archery,1908,Summer,London,M
+Archery Men's Individual,Archery,2016,Summer,Rio de Janeiro,M
+"Archery Men's Pole Archery, Large Birds, Individual",Archery,1920,Summer,Antwerpen,M
+"Archery Men's Pole Archery, Large Birds, Team",Archery,1920,Summer,Antwerpen,M
+"Archery Men's Pole Archery, Small Birds, Individual",Archery,1920,Summer,Antwerpen,M
+"Archery Men's Pole Archery, Small Birds, Team",Archery,1920,Summer,Antwerpen,M
+Archery Men's Sur La Perche a La Herse,Archery,1900,Summer,Paris,M
+Archery Men's Sur La Perche a La Pyramide,Archery,1900,Summer,Paris,M
+"Archery Men's Target Archery, 28 metres, Individual",Archery,1920,Summer,Antwerpen,M
+"Archery Men's Target Archery, 28 metres, Team",Archery,1920,Summer,Antwerpen,M
+"Archery Men's Target Archery, 33 metres, Individual",Archery,1920,Summer,Antwerpen,M
+"Archery Men's Target Archery, 33 metres, Team",Archery,1920,Summer,Antwerpen,M
+"Archery Men's Target Archery, 50 metres, Individual",Archery,1920,Summer,Antwerpen,M
+"Archery Men's Target Archery, 50 metres, Team",Archery,1920,Summer,Antwerpen,M
+Archery Men's Team,Archery,2016,Summer,Rio de Janeiro,M
+Archery Men's Team Round,Archery,1904,Summer,St. Louis,M
+Archery Men's Unknown Event,Archery,1900,Summer,Paris,M
+Archery Women's Double Columbia Round,Archery,1904,Summer,St. Louis,F
+Archery Women's Double National Round,Archery,1908,Summer,London,F
+Archery Women's Individual,Archery,2016,Summer,Rio de Janeiro,F
+Archery Women's Team,Archery,2016,Summer,Rio de Janeiro,F
+Archery Women's Team Round,Archery,1904,Summer,St. Louis,F
+Art Competitions Mixed Architecture,Art Competitions,1924,Summer,Paris,M
+"Art Competitions Mixed Architecture, Architectural Designs",Art Competitions,1948,Summer,London,M
+"Art Competitions Mixed Architecture, Designs For Town Planning",Art Competitions,1948,Summer,London,M
+"Art Competitions Mixed Architecture, Unknown Event",Art Competitions,1948,Summer,London,M
+Art Competitions Mixed Literature,Art Competitions,1932,Summer,Los Angeles,M
+"Art Competitions Mixed Literature, Dramatic Works",Art Competitions,1948,Summer,London,M
+"Art Competitions Mixed Literature, Epic Works",Art Competitions,1948,Summer,London,M
+"Art Competitions Mixed Literature, Lyric Works",Art Competitions,1948,Summer,London,M
+"Art Competitions Mixed Literature, Unknown Event",Art Competitions,1948,Summer,London,M
+Art Competitions Mixed Music,Art Competitions,1932,Summer,Los Angeles,F
+"Art Competitions Mixed Music, Compositions For Orchestra",Art Competitions,1948,Summer,London,F
+"Art Competitions Mixed Music, Compositions For Solo Or Chorus",Art Competitions,1936,Summer,Berlin,M
+"Art Competitions Mixed Music, Instrumental And Chamber",Art Competitions,1948,Summer,London,F
+"Art Competitions Mixed Music, Unknown Event",Art Competitions,1936,Summer,Berlin,M
+"Art Competitions Mixed Music, Vocals",Art Competitions,1948,Summer,London,M
+Art Competitions Mixed Painting,Art Competitions,1924,Summer,Paris,F
+"Art Competitions Mixed Painting, Applied Arts",Art Competitions,1948,Summer,London,M
+"Art Competitions Mixed Painting, Drawings And Water Colors",Art Competitions,1936,Summer,Berlin,M
+"Art Competitions Mixed Painting, Graphic Arts",Art Competitions,1948,Summer,London,F
+"Art Competitions Mixed Painting, Paintings",Art Competitions,1948,Summer,London,M
+"Art Competitions Mixed Painting, Unknown Event",Art Competitions,1948,Summer,London,M
+Art Competitions Mixed Sculpturing,Art Competitions,1924,Summer,Paris,M
+"Art Competitions Mixed Sculpturing, Medals",Art Competitions,1936,Summer,Berlin,M
+"Art Competitions Mixed Sculpturing, Medals And Plaques",Art Competitions,1948,Summer,London,M
+"Art Competitions Mixed Sculpturing, Medals And Reliefs",Art Competitions,1932,Summer,Los Angeles,M
+"Art Competitions Mixed Sculpturing, Reliefs",Art Competitions,1948,Summer,London,F
+"Art Competitions Mixed Sculpturing, Statues",Art Competitions,1948,Summer,London,M
+"Art Competitions Mixed Sculpturing, Unknown Event",Art Competitions,1948,Summer,London,M
+Art Competitions Mixed Unknown Event,Art Competitions,1932,Summer,Los Angeles,M
+"Athletics Men's 1,500 metres",Athletics,2016,Summer,Rio de Janeiro,M
+"Athletics Men's 1,500 metres Walk",Athletics,1906,Summer,Athina,M
+"Athletics Men's 1,600 metres Medley Relay",Athletics,1908,Summer,London,M
+Athletics Men's 10 kilometres Walk,Athletics,1952,Summer,Helsinki,M
+Athletics Men's 10 mile Walk,Athletics,1908,Summer,London,M
+"Athletics Men's 10,000 metres",Athletics,2016,Summer,Rio de Janeiro,M
+Athletics Men's 100 metres,Athletics,2016,Summer,Rio de Janeiro,M
+Athletics Men's 110 metres Hurdles,Athletics,2016,Summer,Rio de Janeiro,M
+"Athletics Men's 2,500 metres Steeplechase",Athletics,1900,Summer,Paris,M
+"Athletics Men's 2,590 metres Steeplechase",Athletics,1904,Summer,St. Louis,M
+Athletics Men's 20 kilometres Walk,Athletics,2016,Summer,Rio de Janeiro,M
+Athletics Men's 200 metres,Athletics,2016,Summer,Rio de Janeiro,M
+Athletics Men's 200 metres Hurdles,Athletics,1904,Summer,St. Louis,M
+"Athletics Men's 3 mile, Team",Athletics,1908,Summer,London,M
+"Athletics Men's 3,000 metres Steeplechase",Athletics,2016,Summer,Rio de Janeiro,M
+"Athletics Men's 3,000 metres Walk",Athletics,1920,Summer,Antwerpen,M
+"Athletics Men's 3,000 metres, Team",Athletics,1924,Summer,Paris,M
+"Athletics Men's 3,200 metres Steeplechase",Athletics,1908,Summer,London,M
+"Athletics Men's 3,500 metres Walk",Athletics,1908,Summer,London,M
+"Athletics Men's 4 mile, Team",Athletics,1904,Summer,St. Louis,M
+Athletics Men's 4 x 100 metres Relay,Athletics,2016,Summer,Rio de Janeiro,M
+Athletics Men's 4 x 400 metres Relay,Athletics,2016,Summer,Rio de Janeiro,M
+"Athletics Men's 4,000 metres Steeplechase",Athletics,1900,Summer,Paris,M
+Athletics Men's 400 metres,Athletics,2016,Summer,Rio de Janeiro,M
+Athletics Men's 400 metres Hurdles,Athletics,2016,Summer,Rio de Janeiro,M
+Athletics Men's 5 mile,Athletics,1908,Summer,London,M
+"Athletics Men's 5,000 metres",Athletics,2016,Summer,Rio de Janeiro,M
+"Athletics Men's 5,000 metres, Team",Athletics,1900,Summer,Paris,M
+Athletics Men's 50 kilometres Walk,Athletics,2016,Summer,Rio de Janeiro,M
+Athletics Men's 56-pound Weight Throw,Athletics,1920,Summer,Antwerpen,M
+Athletics Men's 60 metres,Athletics,1904,Summer,St. Louis,M
+Athletics Men's 800 metres,Athletics,2016,Summer,Rio de Janeiro,M
+Athletics Men's All-Around Championship,Athletics,1904,Summer,St. Louis,M
+"Athletics Men's Cross-Country, Individual",Athletics,1924,Summer,Paris,M
+"Athletics Men's Cross-Country, Team",Athletics,1924,Summer,Paris,M
+Athletics Men's Decathlon,Athletics,2016,Summer,Rio de Janeiro,M
+Athletics Men's Discus Throw,Athletics,2016,Summer,Rio de Janeiro,M
+"Athletics Men's Discus Throw, Both Hands",Athletics,1912,Summer,Stockholm,M
+"Athletics Men's Discus Throw, Greek Style",Athletics,1908,Summer,London,M
+Athletics Men's Hammer Throw,Athletics,2016,Summer,Rio de Janeiro,M
+Athletics Men's High Jump,Athletics,2016,Summer,Rio de Janeiro,M
+Athletics Men's Javelin Throw,Athletics,2016,Summer,Rio de Janeiro,M
+"Athletics Men's Javelin Throw, Both Hands",Athletics,1912,Summer,Stockholm,M
+"Athletics Men's Javelin Throw, Freestyle",Athletics,1908,Summer,London,M
+Athletics Men's Long Jump,Athletics,2016,Summer,Rio de Janeiro,M
+Athletics Men's Marathon,Athletics,2016,Summer,Rio de Janeiro,M
+Athletics Men's Pentathlon,Athletics,1924,Summer,Paris,M
+Athletics Men's Pentathlon (Ancient),Athletics,1906,Summer,Athina,M
+Athletics Men's Pole Vault,Athletics,2016,Summer,Rio de Janeiro,M
+Athletics Men's Shot Put,Athletics,2016,Summer,Rio de Janeiro,M
+"Athletics Men's Shot Put, Both Hands",Athletics,1912,Summer,Stockholm,M
+Athletics Men's Standing High Jump,Athletics,1912,Summer,Stockholm,M
+Athletics Men's Standing Long Jump,Athletics,1912,Summer,Stockholm,M
+Athletics Men's Standing Triple Jump,Athletics,1904,Summer,St. Louis,M
+Athletics Men's Stone Throw,Athletics,1906,Summer,Athina,M
+Athletics Men's Triple Jump,Athletics,2016,Summer,Rio de Janeiro,M
+"Athletics Women's 1,500 metres",Athletics,2016,Summer,Rio de Janeiro,F
+Athletics Women's 10 kilometres Walk,Athletics,1996,Summer,Atlanta,F
+"Athletics Women's 10,000 metres",Athletics,2016,Summer,Rio de Janeiro,F
+Athletics Women's 100 metres,Athletics,2016,Summer,Rio de Janeiro,F
+Athletics Women's 100 metres Hurdles,Athletics,2016,Summer,Rio de Janeiro,F
+Athletics Women's 20 kilometres Walk,Athletics,2016,Summer,Rio de Janeiro,F
+Athletics Women's 200 metres,Athletics,2016,Summer,Rio de Janeiro,F
+"Athletics Women's 3,000 metres",Athletics,1992,Summer,Barcelona,F
+"Athletics Women's 3,000 metres Steeplechase",Athletics,2016,Summer,Rio de Janeiro,F
+Athletics Women's 4 x 100 metres Relay,Athletics,2016,Summer,Rio de Janeiro,F
+Athletics Women's 4 x 400 metres Relay,Athletics,2016,Summer,Rio de Janeiro,F
+Athletics Women's 400 metres,Athletics,2016,Summer,Rio de Janeiro,F
+Athletics Women's 400 metres Hurdles,Athletics,2016,Summer,Rio de Janeiro,F
+"Athletics Women's 5,000 metres",Athletics,2016,Summer,Rio de Janeiro,F
+Athletics Women's 80 metres Hurdles,Athletics,1968,Summer,Mexico City,F
+Athletics Women's 800 metres,Athletics,2016,Summer,Rio de Janeiro,F
+Athletics Women's Discus Throw,Athletics,2016,Summer,Rio de Janeiro,F
+Athletics Women's Hammer Throw,Athletics,2016,Summer,Rio de Janeiro,F
+Athletics Women's Heptathlon,Athletics,2016,Summer,Rio de Janeiro,F
+Athletics Women's High Jump,Athletics,2016,Summer,Rio de Janeiro,F
+Athletics Women's Javelin Throw,Athletics,2016,Summer,Rio de Janeiro,F
+Athletics Women's Long Jump,Athletics,2016,Summer,Rio de Janeiro,F
+Athletics Women's Marathon,Athletics,2016,Summer,Rio de Janeiro,F
+Athletics Women's Pentathlon,Athletics,1980,Summer,Moskva,F
+Athletics Women's Pole Vault,Athletics,2016,Summer,Rio de Janeiro,F
+Athletics Women's Shot Put,Athletics,2016,Summer,Rio de Janeiro,F
+Athletics Women's Triple Jump,Athletics,2016,Summer,Rio de Janeiro,F
+Badminton Men's Doubles,Badminton,2016,Summer,Rio de Janeiro,M
+Badminton Men's Singles,Badminton,2016,Summer,Rio de Janeiro,M
+Badminton Mixed Doubles,Badminton,2016,Summer,Rio de Janeiro,M
+Badminton Women's Doubles,Badminton,2016,Summer,Rio de Janeiro,F
+Badminton Women's Singles,Badminton,2016,Summer,Rio de Janeiro,F
+Baseball Men's Baseball,Baseball,2008,Summer,Beijing,M
+Basketball Men's Basketball,Basketball,2016,Summer,Rio de Janeiro,M
+Basketball Women's Basketball,Basketball,2016,Summer,Rio de Janeiro,F
+Basque Pelota Men's Two-Man Teams With Cesta,Basque Pelota,1900,Summer,Paris,M
+Beach Volleyball Men's Beach Volleyball,Beach Volleyball,2016,Summer,Rio de Janeiro,M
+Beach Volleyball Women's Beach Volleyball,Beach Volleyball,2016,Summer,Rio de Janeiro,F
+Biathlon Men's 10 kilometres Sprint,Biathlon,2014,Winter,Sochi,M
+Biathlon Men's 12.5 kilometres Pursuit,Biathlon,2014,Winter,Sochi,M
+Biathlon Men's 15 kilometres Mass Start,Biathlon,2014,Winter,Sochi,M
+Biathlon Men's 20 kilometres,Biathlon,2014,Winter,Sochi,M
+Biathlon Men's 4 x 7.5 kilometres Relay,Biathlon,2014,Winter,Sochi,M
+Biathlon Mixed 2 x 6 kilometres and 2 x 7.5 kilometres Relay,Biathlon,2014,Winter,Sochi,M
+Biathlon Women's 10 kilometres Pursuit,Biathlon,2014,Winter,Sochi,F
+Biathlon Women's 12.5 kilometres Mass Start,Biathlon,2014,Winter,Sochi,F
+Biathlon Women's 15 kilometres,Biathlon,2014,Winter,Sochi,F
+Biathlon Women's 3 x 7.5 kilometres Relay,Biathlon,1992,Winter,Albertville,F
+Biathlon Women's 4 x 6 kilometres Relay,Biathlon,2014,Winter,Sochi,F
+Biathlon Women's 4 x 7.5 kilometres Relay,Biathlon,2002,Winter,Salt Lake City,F
+Biathlon Women's 7.5 kilometres Sprint,Biathlon,2014,Winter,Sochi,F
+Bobsleigh Men's Four,Bobsleigh,2014,Winter,Sochi,M
+Bobsleigh Men's Four/Five,Bobsleigh,1928,Winter,Sankt Moritz,M
+Bobsleigh Men's Two,Bobsleigh,2014,Winter,Sochi,M
+Bobsleigh Women's Two,Bobsleigh,2014,Winter,Sochi,F
+Boxing Men's Bantamweight,Boxing,2016,Summer,Rio de Janeiro,M
+Boxing Men's Featherweight,Boxing,2008,Summer,Beijing,M
+Boxing Men's Flyweight,Boxing,2016,Summer,Rio de Janeiro,M
+Boxing Men's Heavyweight,Boxing,2016,Summer,Rio de Janeiro,M
+Boxing Men's Light-Flyweight,Boxing,2016,Summer,Rio de Janeiro,M
+Boxing Men's Light-Heavyweight,Boxing,2016,Summer,Rio de Janeiro,M
+Boxing Men's Light-Middleweight,Boxing,2000,Summer,Sydney,M
+Boxing Men's Light-Welterweight,Boxing,2016,Summer,Rio de Janeiro,M
+Boxing Men's Lightweight,Boxing,2016,Summer,Rio de Janeiro,M
+Boxing Men's Middleweight,Boxing,2016,Summer,Rio de Janeiro,M
+Boxing Men's Super-Heavyweight,Boxing,2016,Summer,Rio de Janeiro,M
+Boxing Men's Welterweight,Boxing,2016,Summer,Rio de Janeiro,M
+Boxing Women's Flyweight,Boxing,2016,Summer,Rio de Janeiro,F
+Boxing Women's Lightweight,Boxing,2016,Summer,Rio de Janeiro,F
+Boxing Women's Middleweight,Boxing,2016,Summer,Rio de Janeiro,F
+"Canoeing Men's Canadian Doubles, 1,000 metres",Canoeing,2016,Summer,Rio de Janeiro,M
+"Canoeing Men's Canadian Doubles, 10,000 metres",Canoeing,1956,Summer,Melbourne,M
+"Canoeing Men's Canadian Doubles, 500 metres",Canoeing,2008,Summer,Beijing,M
+"Canoeing Men's Canadian Doubles, Slalom",Canoeing,2016,Summer,Rio de Janeiro,M
+"Canoeing Men's Canadian Singles, 1,000 metres",Canoeing,2016,Summer,Rio de Janeiro,M
+"Canoeing Men's Canadian Singles, 10,000 metres",Canoeing,1956,Summer,Melbourne,M
+"Canoeing Men's Canadian Singles, 200 metres",Canoeing,2016,Summer,Rio de Janeiro,M
+"Canoeing Men's Canadian Singles, 500 metres",Canoeing,2008,Summer,Beijing,M
+"Canoeing Men's Canadian Singles, Slalom",Canoeing,2016,Summer,Rio de Janeiro,M
+"Canoeing Men's Folding Kayak Doubles, 10 kilometres",Canoeing,1936,Summer,Berlin,M
+"Canoeing Men's Folding Kayak Singles, 10 kilometres",Canoeing,1936,Summer,Berlin,M
+"Canoeing Men's Kayak Doubles, 1,000 metres",Canoeing,2016,Summer,Rio de Janeiro,M
+"Canoeing Men's Kayak Doubles, 10,000 metres",Canoeing,1956,Summer,Melbourne,M
+"Canoeing Men's Kayak Doubles, 200 metres",Canoeing,2016,Summer,Rio de Janeiro,M
+"Canoeing Men's Kayak Doubles, 500 metres",Canoeing,2008,Summer,Beijing,M
+"Canoeing Men's Kayak Fours, 1,000 metres",Canoeing,2016,Summer,Rio de Janeiro,M
+Canoeing Men's Kayak Relay 4 x 500 metres,Canoeing,1960,Summer,Roma,M
+"Canoeing Men's Kayak Singles, 1,000 metres",Canoeing,2016,Summer,Rio de Janeiro,M
+"Canoeing Men's Kayak Singles, 10,000 metres",Canoeing,1956,Summer,Melbourne,M
+"Canoeing Men's Kayak Singles, 200 metres",Canoeing,2016,Summer,Rio de Janeiro,M
+"Canoeing Men's Kayak Singles, 500 metres",Canoeing,2008,Summer,Beijing,M
+"Canoeing Men's Kayak Singles, Slalom",Canoeing,2016,Summer,Rio de Janeiro,M
+"Canoeing Women's Kayak Doubles, 500 metres",Canoeing,2016,Summer,Rio de Janeiro,F
+"Canoeing Women's Kayak Fours, 500 metres",Canoeing,2016,Summer,Rio de Janeiro,F
+"Canoeing Women's Kayak Singles, 200 metres",Canoeing,2016,Summer,Rio de Janeiro,F
+"Canoeing Women's Kayak Singles, 500 metres",Canoeing,2016,Summer,Rio de Janeiro,F
+"Canoeing Women's Kayak Singles, Slalom",Canoeing,2016,Summer,Rio de Janeiro,F
+Cricket Men's Cricket,Cricket,1900,Summer,Paris,M
+Croquet Mixed Doubles,Croquet,1900,Summer,Paris,M
+"Croquet Mixed Singles, One Ball",Croquet,1900,Summer,Paris,M
+"Croquet Mixed Singles, Two Balls",Croquet,1900,Summer,Paris,M
+Cross Country Skiing Men's 10 kilometres,Cross Country Skiing,1998,Winter,Nagano,M
+Cross Country Skiing Men's 10/10 kilometres Pursuit,Cross Country Skiing,2002,Winter,Salt Lake City,M
+Cross Country Skiing Men's 10/15 kilometres Pursuit,Cross Country Skiing,1998,Winter,Nagano,M
+Cross Country Skiing Men's 15 kilometres,Cross Country Skiing,2014,Winter,Sochi,M
+Cross Country Skiing Men's 18 kilometres,Cross Country Skiing,1952,Winter,Oslo,M
+Cross Country Skiing Men's 30 kilometres,Cross Country Skiing,2002,Winter,Salt Lake City,M
+Cross Country Skiing Men's 30 km Skiathlon,Cross Country Skiing,2014,Winter,Sochi,M
+Cross Country Skiing Men's 4 x 10 kilometres Relay,Cross Country Skiing,2014,Winter,Sochi,M
+Cross Country Skiing Men's 50 kilometres,Cross Country Skiing,2014,Winter,Sochi,M
+Cross Country Skiing Men's Sprint,Cross Country Skiing,2014,Winter,Sochi,M
+Cross Country Skiing Men's Team Sprint,Cross Country Skiing,2014,Winter,Sochi,M
+Cross Country Skiing Women's 10 kilometres,Cross Country Skiing,2014,Winter,Sochi,F
+Cross Country Skiing Women's 15 kilometres,Cross Country Skiing,2002,Winter,Salt Lake City,F
+Cross Country Skiing Women's 15 km Skiathlon,Cross Country Skiing,2014,Winter,Sochi,F
+Cross Country Skiing Women's 20 kilometres,Cross Country Skiing,1988,Winter,Calgary,F
+Cross Country Skiing Women's 3 x 5 kilometres Relay,Cross Country Skiing,1972,Winter,Sapporo,F
+Cross Country Skiing Women's 30 kilometres,Cross Country Skiing,2014,Winter,Sochi,F
+Cross Country Skiing Women's 4 x 5 kilometres Relay,Cross Country Skiing,2014,Winter,Sochi,F
+Cross Country Skiing Women's 5 kilometres,Cross Country Skiing,1998,Winter,Nagano,F
+Cross Country Skiing Women's 5/10 kilometres Pursuit,Cross Country Skiing,1998,Winter,Nagano,F
+Cross Country Skiing Women's 5/5 kilometres Pursuit,Cross Country Skiing,2002,Winter,Salt Lake City,F
+Cross Country Skiing Women's Sprint,Cross Country Skiing,2014,Winter,Sochi,F
+Cross Country Skiing Women's Team Sprint,Cross Country Skiing,2014,Winter,Sochi,F
+Curling Men's Curling,Curling,2014,Winter,Sochi,M
+Curling Women's Curling,Curling,2014,Winter,Sochi,F
+Cycling Men's 1 mile,Cycling,1904,Summer,St. Louis,M
+"Cycling Men's 1,000 metres Time Trial",Cycling,2004,Summer,Athina,M
+Cycling Men's 1/2 mile,Cycling,1904,Summer,St. Louis,M
+Cycling Men's 1/3 mile,Cycling,1904,Summer,St. Louis,M
+Cycling Men's 1/4 mile,Cycling,1904,Summer,St. Louis,M
+"Cycling Men's 10,000 metres",Cycling,1896,Summer,Athina,M
+Cycling Men's 100 kilometres,Cycling,1908,Summer,London,M
+Cycling Men's 100 kilometres Team Time Trial,Cycling,1992,Summer,Barcelona,M
+Cycling Men's 12-Hours Race,Cycling,1896,Summer,Athina,M
+Cycling Men's 2 mile,Cycling,1904,Summer,St. Louis,M
+Cycling Men's 20 kilometres,Cycling,1908,Summer,London,M
+Cycling Men's 25 kilometres,Cycling,1900,Summer,Paris,M
+Cycling Men's 25 mile,Cycling,1904,Summer,St. Louis,M
+Cycling Men's 333 metres Time Trial,Cycling,1906,Summer,Athina,M
+Cycling Men's 5 mile,Cycling,1904,Summer,St. Louis,M
+"Cycling Men's 5,000 metres",Cycling,1908,Summer,London,M
+Cycling Men's 50 kilometres,Cycling,1924,Summer,Paris,M
+Cycling Men's BMX,Cycling,2016,Summer,Rio de Janeiro,M
+"Cycling Men's Individual Pursuit, 4,000 metres",Cycling,2008,Summer,Beijing,M
+Cycling Men's Individual Time Trial,Cycling,2016,Summer,Rio de Janeiro,M
+Cycling Men's Keirin,Cycling,2016,Summer,Rio de Janeiro,M
+Cycling Men's Madison,Cycling,2008,Summer,Beijing,M
+"Cycling Men's Mountainbike, Cross-Country",Cycling,2016,Summer,Rio de Janeiro,M
+Cycling Men's Omnium,Cycling,2016,Summer,Rio de Janeiro,M
+Cycling Men's Points Race,Cycling,2008,Summer,Beijing,M
+"Cycling Men's Road Race, Individual",Cycling,2016,Summer,Rio de Janeiro,M
+"Cycling Men's Road Race, Team",Cycling,1956,Summer,Melbourne,M
+Cycling Men's Sprint,Cycling,2016,Summer,Rio de Janeiro,M
+"Cycling Men's Tandem Sprint, 2,000 metres",Cycling,1972,Summer,Munich,M
+"Cycling Men's Team Pursuit, 1,980 yards",Cycling,1908,Summer,London,M
+"Cycling Men's Team Pursuit, 4,000 metres",Cycling,2016,Summer,Rio de Janeiro,M
+Cycling Men's Team Sprint,Cycling,2016,Summer,Rio de Janeiro,M
+Cycling Women's 500 metres Time Trial,Cycling,2004,Summer,Athina,F
+Cycling Women's BMX,Cycling,2016,Summer,Rio de Janeiro,F
+"Cycling Women's Individual Pursuit, 3,000 metres",Cycling,2008,Summer,Beijing,F
+Cycling Women's Individual Time Trial,Cycling,2016,Summer,Rio de Janeiro,F
+Cycling Women's Keirin,Cycling,2016,Summer,Rio de Janeiro,F
+"Cycling Women's Mountainbike, Cross-Country",Cycling,2016,Summer,Rio de Janeiro,F
+Cycling Women's Omnium,Cycling,2016,Summer,Rio de Janeiro,F
+Cycling Women's Points Race,Cycling,2008,Summer,Beijing,F
+"Cycling Women's Road Race, Individual",Cycling,2016,Summer,Rio de Janeiro,F
+Cycling Women's Sprint,Cycling,2016,Summer,Rio de Janeiro,F
+Cycling Women's Team Pursuit,Cycling,2016,Summer,Rio de Janeiro,F
+Cycling Women's Team Sprint,Cycling,2016,Summer,Rio de Janeiro,F
+Diving Men's Plain High,Diving,1924,Summer,Paris,M
+Diving Men's Platform,Diving,2016,Summer,Rio de Janeiro,M
+Diving Men's Springboard,Diving,2016,Summer,Rio de Janeiro,M
+Diving Men's Synchronized Platform,Diving,2016,Summer,Rio de Janeiro,M
+Diving Men's Synchronized Springboard,Diving,2016,Summer,Rio de Janeiro,M
+Diving Women's Plain High,Diving,1924,Summer,Paris,F
+Diving Women's Platform,Diving,2016,Summer,Rio de Janeiro,F
+Diving Women's Springboard,Diving,2016,Summer,Rio de Janeiro,F
+Diving Women's Synchronized Platform,Diving,2016,Summer,Rio de Janeiro,F
+Diving Women's Synchronized Springboard,Diving,2016,Summer,Rio de Janeiro,F
+"Equestrianism Men's Dressage, Individual",Equestrianism,1948,Summer,London,M
+"Equestrianism Men's Dressage, Team",Equestrianism,1948,Summer,London,M
+"Equestrianism Men's Jumping, Individual",Equestrianism,1952,Summer,Helsinki,M
+"Equestrianism Men's Jumping, Team",Equestrianism,1952,Summer,Helsinki,M
+"Equestrianism Men's Three-Day Event, Individual",Equestrianism,1960,Summer,Roma,M
+"Equestrianism Men's Three-Day Event, Team",Equestrianism,1960,Summer,Roma,M
+"Equestrianism Men's Vaulting, Individual",Equestrianism,1920,Summer,Antwerpen,M
+"Equestrianism Men's Vaulting, Team",Equestrianism,1920,Summer,Antwerpen,M
+"Equestrianism Mixed Dressage, Individual",Equestrianism,2016,Summer,Rio de Janeiro,F
+"Equestrianism Mixed Dressage, Team",Equestrianism,2016,Summer,Rio de Janeiro,F
+Equestrianism Mixed Four-In-Hand Competition,Equestrianism,1900,Summer,Paris,M
+Equestrianism Mixed Hacks And Hunter Combined,Equestrianism,1900,Summer,Paris,M
+Equestrianism Mixed High Jump,Equestrianism,1900,Summer,Paris,M
+"Equestrianism Mixed Jumping, Individual",Equestrianism,2016,Summer,Rio de Janeiro,M
+"Equestrianism Mixed Jumping, Team",Equestrianism,2016,Summer,Rio de Janeiro,M
+Equestrianism Mixed Long Jump,Equestrianism,1900,Summer,Paris,M
+"Equestrianism Mixed Three-Day Event, Individual",Equestrianism,2016,Summer,Rio de Janeiro,F
+"Equestrianism Mixed Three-Day Event, Team",Equestrianism,2016,Summer,Rio de Janeiro,F
+"Fencing Men's Foil, Individual",Fencing,2016,Summer,Rio de Janeiro,M
+"Fencing Men's Foil, Masters, Individual",Fencing,1900,Summer,Paris,M
+"Fencing Men's Foil, Team",Fencing,2016,Summer,Rio de Janeiro,M
+"Fencing Men's Sabre, Individual",Fencing,2016,Summer,Rio de Janeiro,M
+"Fencing Men's Sabre, Individual, Three Hits",Fencing,1906,Summer,Athina,M
+"Fencing Men's Sabre, Masters, Individual",Fencing,1906,Summer,Athina,M
+"Fencing Men's Sabre, Team",Fencing,2012,Summer,London,M
+"Fencing Men's Single Sticks, Individual",Fencing,1904,Summer,St. Louis,M
+"Fencing Men's epee, Individual",Fencing,2016,Summer,Rio de Janeiro,M
+"Fencing Men's epee, Masters and Amateurs, Individual",Fencing,1900,Summer,Paris,M
+"Fencing Men's epee, Masters, Individual",Fencing,1906,Summer,Athina,M
+"Fencing Men's epee, Team",Fencing,2016,Summer,Rio de Janeiro,M
+"Fencing Women's Foil, Individual",Fencing,2016,Summer,Rio de Janeiro,F
+"Fencing Women's Foil, Team",Fencing,2012,Summer,London,F
+"Fencing Women's Sabre, Individual",Fencing,2016,Summer,Rio de Janeiro,F
+"Fencing Women's Sabre, Team",Fencing,2016,Summer,Rio de Janeiro,F
+"Fencing Women's epee, Individual",Fencing,2016,Summer,Rio de Janeiro,F
+"Fencing Women's epee, Team",Fencing,2016,Summer,Rio de Janeiro,F
+Figure Skating Men's Singles,Figure Skating,2014,Winter,Sochi,M
+Figure Skating Men's Special Figures,Figure Skating,1908,Summer,London,M
+Figure Skating Mixed Ice Dancing,Figure Skating,2014,Winter,Sochi,F
+Figure Skating Mixed Pairs,Figure Skating,2014,Winter,Sochi,M
+Figure Skating Mixed Team,Figure Skating,2014,Winter,Sochi,M
+Figure Skating Women's Singles,Figure Skating,2014,Winter,Sochi,F
+Football Men's Football,Football,2016,Summer,Rio de Janeiro,M
+Football Women's Football,Football,2016,Summer,Rio de Janeiro,F
+Freestyle Skiing Men's Aerials,Freestyle Skiing,2014,Winter,Sochi,M
+Freestyle Skiing Men's Halfpipe,Freestyle Skiing,2014,Winter,Sochi,M
+Freestyle Skiing Men's Moguls,Freestyle Skiing,2014,Winter,Sochi,M
+Freestyle Skiing Men's Ski Cross,Freestyle Skiing,2014,Winter,Sochi,M
+Freestyle Skiing Men's Slopestyle,Freestyle Skiing,2014,Winter,Sochi,M
+Freestyle Skiing Women's Aerials,Freestyle Skiing,2014,Winter,Sochi,F
+Freestyle Skiing Women's Halfpipe,Freestyle Skiing,2014,Winter,Sochi,F
+Freestyle Skiing Women's Moguls,Freestyle Skiing,2014,Winter,Sochi,F
+Freestyle Skiing Women's Ski Cross,Freestyle Skiing,2014,Winter,Sochi,F
+Freestyle Skiing Women's Slopestyle,Freestyle Skiing,2014,Winter,Sochi,F
+Golf Men's Individual,Golf,2016,Summer,Rio de Janeiro,M
+Golf Men's Team,Golf,1904,Summer,St. Louis,M
+Golf Women's Individual,Golf,2016,Summer,Rio de Janeiro,F
+Gymnastics Men's Club Swinging,Gymnastics,1932,Summer,Los Angeles,M
+Gymnastics Men's Floor Exercise,Gymnastics,2016,Summer,Rio de Janeiro,M
+Gymnastics Men's Horizontal Bar,Gymnastics,2016,Summer,Rio de Janeiro,M
+"Gymnastics Men's Horizontal Bar, Teams",Gymnastics,1896,Summer,Athina,M
+Gymnastics Men's Horse Vault,Gymnastics,2016,Summer,Rio de Janeiro,M
+Gymnastics Men's Individual All-Around,Gymnastics,2016,Summer,Rio de Janeiro,M
+"Gymnastics Men's Individual All-Around, 4 Events",Gymnastics,1904,Summer,St. Louis,M
+"Gymnastics Men's Individual All-Around, 5 Events",Gymnastics,1906,Summer,Athina,M
+"Gymnastics Men's Individual All-Around, Apparatus Work",Gymnastics,1904,Summer,St. Louis,M
+"Gymnastics Men's Individual All-Around, Field Sports",Gymnastics,1904,Summer,St. Louis,M
+Gymnastics Men's Parallel Bars,Gymnastics,2016,Summer,Rio de Janeiro,M
+"Gymnastics Men's Parallel Bars, Teams",Gymnastics,1896,Summer,Athina,M
+Gymnastics Men's Pommelled Horse,Gymnastics,2016,Summer,Rio de Janeiro,M
+Gymnastics Men's Rings,Gymnastics,2016,Summer,Rio de Janeiro,M
+Gymnastics Men's Rope Climbing,Gymnastics,1932,Summer,Los Angeles,M
+Gymnastics Men's Side Horse,Gymnastics,1924,Summer,Paris,M
+Gymnastics Men's Team All-Around,Gymnastics,2016,Summer,Rio de Janeiro,M
+"Gymnastics Men's Team All-Around, Free System",Gymnastics,1920,Summer,Antwerpen,M
+"Gymnastics Men's Team All-Around, Swedish System",Gymnastics,1920,Summer,Antwerpen,M
+Gymnastics Men's Tumbling,Gymnastics,1932,Summer,Los Angeles,M
+Gymnastics Women's Balance Beam,Gymnastics,2016,Summer,Rio de Janeiro,F
+Gymnastics Women's Floor Exercise,Gymnastics,2016,Summer,Rio de Janeiro,F
+Gymnastics Women's Horse Vault,Gymnastics,2016,Summer,Rio de Janeiro,F
+Gymnastics Women's Individual All-Around,Gymnastics,2016,Summer,Rio de Janeiro,F
+Gymnastics Women's Team All-Around,Gymnastics,2016,Summer,Rio de Janeiro,F
+Gymnastics Women's Team Portable Apparatus,Gymnastics,1956,Summer,Melbourne,F
+Gymnastics Women's Uneven Bars,Gymnastics,2016,Summer,Rio de Janeiro,F
+Handball Men's Handball,Handball,2016,Summer,Rio de Janeiro,M
+Handball Women's Handball,Handball,2016,Summer,Rio de Janeiro,F
+Hockey Men's Hockey,Hockey,2016,Summer,Rio de Janeiro,M
+Hockey Women's Hockey,Hockey,2016,Summer,Rio de Janeiro,F
+Ice Hockey Men's Ice Hockey,Ice Hockey,2014,Winter,Sochi,M
+Ice Hockey Women's Ice Hockey,Ice Hockey,2014,Winter,Sochi,F
+Jeu De Paume Men's Singles,Jeu De Paume,1908,Summer,London,M
+Judo Men's Extra-Lightweight,Judo,2016,Summer,Rio de Janeiro,M
+Judo Men's Half-Heavyweight,Judo,2016,Summer,Rio de Janeiro,M
+Judo Men's Half-Lightweight,Judo,2016,Summer,Rio de Janeiro,M
+Judo Men's Half-Middleweight,Judo,2016,Summer,Rio de Janeiro,M
+Judo Men's Heavyweight,Judo,2016,Summer,Rio de Janeiro,M
+Judo Men's Lightweight,Judo,2016,Summer,Rio de Janeiro,M
+Judo Men's Middleweight,Judo,2016,Summer,Rio de Janeiro,M
+Judo Men's Open Class,Judo,1984,Summer,Los Angeles,M
+Judo Women's Extra-Lightweight,Judo,2016,Summer,Rio de Janeiro,F
+Judo Women's Half-Heavyweight,Judo,2016,Summer,Rio de Janeiro,F
+Judo Women's Half-Lightweight,Judo,2016,Summer,Rio de Janeiro,F
+Judo Women's Half-Middleweight,Judo,2016,Summer,Rio de Janeiro,F
+Judo Women's Heavyweight,Judo,2016,Summer,Rio de Janeiro,F
+Judo Women's Lightweight,Judo,2016,Summer,Rio de Janeiro,F
+Judo Women's Middleweight,Judo,2016,Summer,Rio de Janeiro,F
+Lacrosse Men's Lacrosse,Lacrosse,1908,Summer,London,M
+Luge Men's Singles,Luge,2014,Winter,Sochi,M
+Luge Mixed (Men)'s Doubles,Luge,2014,Winter,Sochi,M
+Luge Mixed Team Relay,Luge,2014,Winter,Sochi,M
+Luge Women's Singles,Luge,2014,Winter,Sochi,F
+Military Ski Patrol Men's Military Ski Patrol,Military Ski Patrol,1924,Winter,Chamonix,M
+Modern Pentathlon Men's Individual,Modern Pentathlon,2016,Summer,Rio de Janeiro,M
+Modern Pentathlon Men's Team,Modern Pentathlon,1992,Summer,Barcelona,M
+Modern Pentathlon Women's Individual,Modern Pentathlon,2016,Summer,Rio de Janeiro,F
+Motorboating Mixed A-Class (Open),Motorboating,1908,Summer,London,M
+Motorboating Mixed B-Class (Under 60 Feet),Motorboating,1908,Summer,London,M
+Motorboating Mixed C-Class,Motorboating,1908,Summer,London,M
+Nordic Combined Men's Individual,Nordic Combined,2006,Winter,Torino,M
+"Nordic Combined Men's Large Hill / 10 km, Individual",Nordic Combined,2014,Winter,Sochi,M
+"Nordic Combined Men's Normal Hill / 10 km, Individual",Nordic Combined,2014,Winter,Sochi,M
+Nordic Combined Men's Sprint,Nordic Combined,2006,Winter,Torino,M
+Nordic Combined Men's Team,Nordic Combined,2014,Winter,Sochi,M
+Polo Men's Polo,Polo,1936,Summer,Berlin,M
+Racquets Men's Doubles,Racquets,1908,Summer,London,M
+Racquets Men's Singles,Racquets,1908,Summer,London,M
+Rhythmic Gymnastics Women's Group,Rhythmic Gymnastics,2016,Summer,Rio de Janeiro,F
+Rhythmic Gymnastics Women's Individual,Rhythmic Gymnastics,2016,Summer,Rio de Janeiro,F
+Roque Men's Singles,Roque,1904,Summer,St. Louis,M
+Rowing Men's 17-Man Naval Rowing Boats,Rowing,1906,Summer,Athina,M
+Rowing Men's 6-Man Naval Rowing Boats,Rowing,1906,Summer,Athina,M
+Rowing Men's Coxed Eights,Rowing,2016,Summer,Rio de Janeiro,M
+Rowing Men's Coxed Fours,Rowing,1992,Summer,Barcelona,M
+"Rowing Men's Coxed Fours, Inriggers",Rowing,1912,Summer,Stockholm,M
+"Rowing Men's Coxed Fours, Outriggers",Rowing,1912,Summer,Stockholm,M
+Rowing Men's Coxed Pairs,Rowing,1992,Summer,Barcelona,M
+Rowing Men's Coxed Pairs (1 kilometres),Rowing,1906,Summer,Athina,M
+Rowing Men's Coxed Pairs (1 mile),Rowing,1906,Summer,Athina,M
+Rowing Men's Coxless Fours,Rowing,2016,Summer,Rio de Janeiro,M
+Rowing Men's Coxless Pairs,Rowing,2016,Summer,Rio de Janeiro,M
+Rowing Men's Double Sculls,Rowing,2016,Summer,Rio de Janeiro,M
+Rowing Men's Lightweight Coxless Fours,Rowing,2016,Summer,Rio de Janeiro,M
+Rowing Men's Lightweight Double Sculls,Rowing,2016,Summer,Rio de Janeiro,M
+Rowing Men's Quadruple Sculls,Rowing,2016,Summer,Rio de Janeiro,M
+Rowing Men's Single Sculls,Rowing,2016,Summer,Rio de Janeiro,M
+Rowing Women's Coxed Eights,Rowing,2016,Summer,Rio de Janeiro,F
+Rowing Women's Coxed Fours,Rowing,1988,Summer,Seoul,F
+Rowing Women's Coxed Quadruple Sculls,Rowing,1984,Summer,Los Angeles,F
+Rowing Women's Coxless Fours,Rowing,1992,Summer,Barcelona,F
+Rowing Women's Coxless Pairs,Rowing,2016,Summer,Rio de Janeiro,F
+Rowing Women's Double Sculls,Rowing,2016,Summer,Rio de Janeiro,F
+Rowing Women's Lightweight Double Sculls,Rowing,2016,Summer,Rio de Janeiro,F
+Rowing Women's Quadruple Sculls,Rowing,2016,Summer,Rio de Janeiro,F
+Rowing Women's Single Sculls,Rowing,2016,Summer,Rio de Janeiro,F
+Rugby Men's Rugby,Rugby,1924,Summer,Paris,M
+Rugby Sevens Men's Rugby Sevens,Rugby Sevens,2016,Summer,Rio de Janeiro,M
+Rugby Sevens Women's Rugby Sevens,Rugby Sevens,2016,Summer,Rio de Janeiro,F
+Sailing Men's One Person Dinghy,Sailing,2016,Summer,Rio de Janeiro,M
+Sailing Men's One Person Heavyweight Dinghy,Sailing,2016,Summer,Rio de Janeiro,M
+Sailing Men's Skiff,Sailing,2016,Summer,Rio de Janeiro,M
+Sailing Men's Two Person Dinghy,Sailing,2016,Summer,Rio de Janeiro,M
+Sailing Men's Two Person Keelboat,Sailing,2012,Summer,London,M
+Sailing Men's Windsurfer,Sailing,2016,Summer,Rio de Janeiro,M
+Sailing Mixed 0-0.5 Ton,Sailing,1900,Summer,Paris,M
+Sailing Mixed 0.5-1 Ton,Sailing,1900,Summer,Paris,M
+Sailing Mixed 1-2 Ton,Sailing,1900,Summer,Paris,M
+Sailing Mixed 10 metres,Sailing,1920,Summer,Antwerpen,M
+Sailing Mixed 10-20 Ton,Sailing,1900,Summer,Paris,M
+Sailing Mixed 12 foot,Sailing,1920,Summer,Antwerpen,M
+Sailing Mixed 12 metres,Sailing,1920,Summer,Antwerpen,M
+Sailing Mixed 18 foot,Sailing,1920,Summer,Antwerpen,M
+Sailing Mixed 2-3 Ton,Sailing,1900,Summer,Paris,M
+Sailing Mixed 20+ Ton,Sailing,1900,Summer,Paris,M
+Sailing Mixed 3-10 Ton,Sailing,1900,Summer,Paris,M
+Sailing Mixed 30 metres,Sailing,1920,Summer,Antwerpen,M
+Sailing Mixed 40 metres,Sailing,1920,Summer,Antwerpen,M
+Sailing Mixed 5.5 metres,Sailing,1968,Summer,Mexico City,M
+Sailing Mixed 6 metres,Sailing,1952,Summer,Helsinki,M
+Sailing Mixed 6.5 metres,Sailing,1920,Summer,Antwerpen,M
+Sailing Mixed 7 metres,Sailing,1920,Summer,Antwerpen,M
+Sailing Mixed 8 metres,Sailing,1936,Summer,Berlin,M
+Sailing Mixed Multihull,Sailing,2016,Summer,Rio de Janeiro,M
+Sailing Mixed One Person Dinghy,Sailing,2008,Summer,Beijing,M
+Sailing Mixed Open,Sailing,1900,Summer,Paris,M
+Sailing Mixed Skiff,Sailing,2008,Summer,Beijing,M
+Sailing Mixed Three Person Keelboat,Sailing,2000,Summer,Sydney,M
+Sailing Mixed Two Person Dinghy,Sailing,1984,Summer,Los Angeles,M
+Sailing Mixed Two Person Heavyweight Dinghy,Sailing,1992,Summer,Barcelona,M
+Sailing Mixed Two Person Keelboat,Sailing,2000,Summer,Sydney,M
+Sailing Mixed Windsurfer,Sailing,1988,Summer,Seoul,M
+Sailing Women's One Person Dinghy,Sailing,2016,Summer,Rio de Janeiro,F
+Sailing Women's Skiff,Sailing,2016,Summer,Rio de Janeiro,F
+Sailing Women's Three Person Keelboat,Sailing,2012,Summer,London,F
+Sailing Women's Two Person Dinghy,Sailing,2016,Summer,Rio de Janeiro,F
+Sailing Women's Windsurfer,Sailing,2016,Summer,Rio de Janeiro,F
+"Shooting Men's Air Pistol, 10 metres",Shooting,2016,Summer,Rio de Janeiro,M
+"Shooting Men's Air Rifle, 10 metres",Shooting,2016,Summer,Rio de Janeiro,M
+Shooting Men's Double Trap,Shooting,2016,Summer,Rio de Janeiro,M
+"Shooting Men's Dueling Pistol Au Commandement, 25 metres",Shooting,1906,Summer,Athina,M
+Shooting Men's Dueling Pistol Au Vise 20 metres,Shooting,1906,Summer,Athina,M
+"Shooting Men's Dueling Pistol, 30 metres",Shooting,1912,Summer,Stockholm,M
+"Shooting Men's Dueling Pistol, 30 metres, Team",Shooting,1912,Summer,Stockholm,M
+"Shooting Men's Free Pistol, 25 metres",Shooting,1906,Summer,Athina,M
+"Shooting Men's Free Pistol, 30 metres",Shooting,1896,Summer,Athina,M
+"Shooting Men's Free Pistol, 50 metres",Shooting,2016,Summer,Rio de Janeiro,M
+"Shooting Men's Free Pistol, 50 metres, Team",Shooting,1920,Summer,Antwerpen,M
+"Shooting Men's Free Pistol, 50 yards",Shooting,1908,Summer,London,M
+"Shooting Men's Free Pistol, 50 yards, Team",Shooting,1908,Summer,London,M
+"Shooting Men's Free Rifle, 1,000 Yards",Shooting,1908,Summer,London,M
+"Shooting Men's Free Rifle, 400, 600 and 800 metres, Team",Shooting,1924,Summer,Paris,M
+"Shooting Men's Free Rifle, Any Position, 300 metres",Shooting,1906,Summer,Athina,M
+"Shooting Men's Free Rifle, Kneeling, 300 metres",Shooting,1900,Summer,Paris,M
+"Shooting Men's Free Rifle, Prone, 300 metres",Shooting,1900,Summer,Paris,M
+"Shooting Men's Free Rifle, Prone, 600 metres",Shooting,1924,Summer,Paris,M
+"Shooting Men's Free Rifle, Standing, 300 metres",Shooting,1900,Summer,Paris,M
+"Shooting Men's Free Rifle, Three Positions, 300 metres",Shooting,1964,Summer,Tokyo,M
+"Shooting Men's Free Rifle, Three Positions, 300 metres, Team",Shooting,1920,Summer,Antwerpen,M
+"Shooting Men's Military Pistol, 25 metres",Shooting,1896,Summer,Athina,M
+"Shooting Men's Military Pistol, 30 metres",Shooting,1920,Summer,Antwerpen,M
+"Shooting Men's Military Pistol, Team",Shooting,1920,Summer,Antwerpen,M
+"Shooting Men's Military Revolver, 1873-1874 Gras Model, 20 metres",Shooting,1906,Summer,Athina,M
+"Shooting Men's Military Revolver, 20 metres",Shooting,1906,Summer,Athina,M
+"Shooting Men's Military Rifle, 1873-1874 Gras Model, Kneeling Or Standing, 200 metres",Shooting,1906,Summer,Athina,M
+"Shooting Men's Military Rifle, 200 metres",Shooting,1896,Summer,Athina,M
+"Shooting Men's Military Rifle, 200, 400, 500 and 600 metres, Team",Shooting,1912,Summer,Stockholm,M
+"Shooting Men's Military Rifle, 200/500/600/800/900/1,000 Yards, Team",Shooting,1908,Summer,London,M
+"Shooting Men's Military Rifle, 300 metres and 600 metres, Prone, Team",Shooting,1920,Summer,Antwerpen,M
+"Shooting Men's Military Rifle, Any Position, 600 metres",Shooting,1912,Summer,Stockholm,M
+"Shooting Men's Military Rifle, Kneeling Or Standing, 300 metres",Shooting,1906,Summer,Athina,M
+"Shooting Men's Military Rifle, Prone, 300 metres",Shooting,1920,Summer,Antwerpen,M
+"Shooting Men's Military Rifle, Prone, 300 metres, Team",Shooting,1920,Summer,Antwerpen,M
+"Shooting Men's Military Rifle, Prone, 600 metres",Shooting,1920,Summer,Antwerpen,M
+"Shooting Men's Military Rifle, Prone, 600 metres, Team",Shooting,1920,Summer,Antwerpen,M
+"Shooting Men's Military Rifle, Standing, 300 metres",Shooting,1920,Summer,Antwerpen,M
+"Shooting Men's Military Rifle, Standing, 300 metres, Team",Shooting,1920,Summer,Antwerpen,M
+"Shooting Men's Military Rifle, Three Positions, 300 metres",Shooting,1912,Summer,Stockholm,M
+"Shooting Men's Muzzle-Loading Pistol, 25 metres",Shooting,1896,Summer,Athina,M
+"Shooting Men's Rapid-Fire Pistol, 25 metres",Shooting,2016,Summer,Rio de Janeiro,M
+"Shooting Men's Running Target, 10 metres",Shooting,2004,Summer,Athina,M
+"Shooting Men's Running Target, 50 metres",Shooting,1988,Summer,Seoul,M
+"Shooting Men's Running Target, Double Shot",Shooting,1924,Summer,Paris,M
+"Shooting Men's Running Target, Double Shot, Team",Shooting,1924,Summer,Paris,M
+"Shooting Men's Running Target, Single And Double Shot",Shooting,1956,Summer,Melbourne,M
+"Shooting Men's Running Target, Single Shot",Shooting,1924,Summer,Paris,M
+"Shooting Men's Running Target, Single Shot, Team",Shooting,1924,Summer,Paris,M
+Shooting Men's Skeet,Shooting,2016,Summer,Rio de Janeiro,M
+"Shooting Men's Small Bore-Rifle, Standing, 50 metres, Team",Shooting,1920,Summer,Antwerpen,M
+"Shooting Men's Small-Bore Rifle, 50 and 100 yards, Team",Shooting,1908,Summer,London,M
+"Shooting Men's Small-Bore Rifle, Any Position, 50 metres",Shooting,1912,Summer,Stockholm,M
+"Shooting Men's Small-Bore Rifle, Disappearing Target, 25 metres",Shooting,1912,Summer,Stockholm,M
+"Shooting Men's Small-Bore Rifle, Disappearing Target, 25 metres, Team",Shooting,1912,Summer,Stockholm,M
+"Shooting Men's Small-Bore Rifle, Disappearing Target, 25 yards",Shooting,1908,Summer,London,M
+"Shooting Men's Small-Bore Rifle, Moving Target, 25 yards",Shooting,1908,Summer,London,M
+"Shooting Men's Small-Bore Rifle, Prone, 50 and 100 yards",Shooting,1908,Summer,London,M
+"Shooting Men's Small-Bore Rifle, Prone, 50 metres",Shooting,2016,Summer,Rio de Janeiro,M
+"Shooting Men's Small-Bore Rifle, Prone, 50 metres, Team",Shooting,1912,Summer,Stockholm,M
+"Shooting Men's Small-Bore Rifle, Standing, 50 metres",Shooting,1920,Summer,Antwerpen,M
+"Shooting Men's Small-Bore Rifle, Three Positions, 50 metres",Shooting,2016,Summer,Rio de Janeiro,M
+Shooting Men's Trap,Shooting,2016,Summer,Rio de Janeiro,M
+"Shooting Men's Trap, Double Shot, 14 metres",Shooting,1906,Summer,Athina,M
+"Shooting Men's Trap, Single Shot, 16 metres",Shooting,1906,Summer,Athina,M
+"Shooting Men's Trap, Team",Shooting,1924,Summer,Paris,M
+Shooting Men's Unknown Event,Shooting,1920,Summer,Antwerpen,M
+"Shooting Mixed Free Pistol, 50 metres",Shooting,1980,Summer,Moskva,M
+"Shooting Mixed Free Rifle, Three Positions, 300 metres",Shooting,1972,Summer,Munich,M
+"Shooting Mixed Rapid-Fire Pistol, 25 metres",Shooting,1980,Summer,Moskva,M
+"Shooting Mixed Running Target, 50 metres",Shooting,1980,Summer,Moskva,M
+Shooting Mixed Skeet,Shooting,1992,Summer,Barcelona,M
+"Shooting Mixed Small-Bore Rifle, Prone, 50 metres",Shooting,1980,Summer,Moskva,M
+"Shooting Mixed Small-Bore Rifle, Three Positions, 50 metres",Shooting,1980,Summer,Moskva,M
+Shooting Mixed Trap,Shooting,1992,Summer,Barcelona,M
+"Shooting Women's Air Pistol, 10 metres",Shooting,2016,Summer,Rio de Janeiro,F
+"Shooting Women's Air Rifle, 10 metres",Shooting,2016,Summer,Rio de Janeiro,F
+Shooting Women's Double Trap,Shooting,2004,Summer,Athina,F
+Shooting Women's Skeet,Shooting,2016,Summer,Rio de Janeiro,F
+"Shooting Women's Small-Bore Rifle, Three Positions, 50 metres",Shooting,2016,Summer,Rio de Janeiro,F
+"Shooting Women's Sporting Pistol, 25 metres",Shooting,2016,Summer,Rio de Janeiro,F
+Shooting Women's Trap,Shooting,2016,Summer,Rio de Janeiro,F
+"Short Track Speed Skating Men's 1,000 metres",Short Track Speed Skating,2014,Winter,Sochi,M
+"Short Track Speed Skating Men's 1,500 metres",Short Track Speed Skating,2014,Winter,Sochi,M
+"Short Track Speed Skating Men's 5,000 metres Relay",Short Track Speed Skating,2014,Winter,Sochi,M
+Short Track Speed Skating Men's 500 metres,Short Track Speed Skating,2014,Winter,Sochi,M
+"Short Track Speed Skating Women's 1,000 metres",Short Track Speed Skating,2014,Winter,Sochi,F
+"Short Track Speed Skating Women's 1,500 metres",Short Track Speed Skating,2014,Winter,Sochi,F
+"Short Track Speed Skating Women's 3,000 metres Relay",Short Track Speed Skating,2014,Winter,Sochi,F
+Short Track Speed Skating Women's 500 metres,Short Track Speed Skating,2014,Winter,Sochi,F
+Skeleton Men's Skeleton,Skeleton,2014,Winter,Sochi,M
+Skeleton Women's Skeleton,Skeleton,2014,Winter,Sochi,F
+"Ski Jumping Men's Large Hill, Individual",Ski Jumping,2014,Winter,Sochi,M
+"Ski Jumping Men's Large Hill, Team",Ski Jumping,2014,Winter,Sochi,M
+"Ski Jumping Men's Normal Hill, Individual",Ski Jumping,2014,Winter,Sochi,M
+"Ski Jumping Women's Normal Hill, Individual",Ski Jumping,2014,Winter,Sochi,F
+Snowboarding Men's Boardercross,Snowboarding,2014,Winter,Sochi,M
+Snowboarding Men's Giant Slalom,Snowboarding,1998,Winter,Nagano,M
+Snowboarding Men's Halfpipe,Snowboarding,2014,Winter,Sochi,M
+Snowboarding Men's Parallel Giant Slalom,Snowboarding,2014,Winter,Sochi,M
+Snowboarding Men's Parallel Slalom,Snowboarding,2014,Winter,Sochi,M
+Snowboarding Men's Slopestyle,Snowboarding,2014,Winter,Sochi,M
+Snowboarding Women's Boardercross,Snowboarding,2014,Winter,Sochi,F
+Snowboarding Women's Giant Slalom,Snowboarding,1998,Winter,Nagano,F
+Snowboarding Women's Halfpipe,Snowboarding,2014,Winter,Sochi,F
+Snowboarding Women's Parallel Giant Slalom,Snowboarding,2014,Winter,Sochi,F
+Snowboarding Women's Parallel Slalom,Snowboarding,2014,Winter,Sochi,F
+Snowboarding Women's Slopestyle,Snowboarding,2014,Winter,Sochi,F
+Softball Women's Softball,Softball,2008,Summer,Beijing,F
+"Speed Skating Men's 1,000 metres",Speed Skating,2014,Winter,Sochi,M
+"Speed Skating Men's 1,500 metres",Speed Skating,2014,Winter,Sochi,M
+"Speed Skating Men's 10,000 metres",Speed Skating,2014,Winter,Sochi,M
+"Speed Skating Men's 5,000 metres",Speed Skating,2014,Winter,Sochi,M
+Speed Skating Men's 500 metres,Speed Skating,2014,Winter,Sochi,M
+Speed Skating Men's Allround,Speed Skating,1924,Winter,Chamonix,M
+Speed Skating Men's Team Pursuit (8 laps),Speed Skating,2014,Winter,Sochi,M
+"Speed Skating Women's 1,000 metres",Speed Skating,2014,Winter,Sochi,F
+"Speed Skating Women's 1,500 metres",Speed Skating,2014,Winter,Sochi,F
+"Speed Skating Women's 3,000 metres",Speed Skating,2014,Winter,Sochi,F
+"Speed Skating Women's 5,000 metres",Speed Skating,2014,Winter,Sochi,F
+Speed Skating Women's 500 metres,Speed Skating,2014,Winter,Sochi,F
+Speed Skating Women's Team Pursuit (6 laps),Speed Skating,2014,Winter,Sochi,F
+"Swimming Men's 1,000 metres Freestyle",Swimming,1900,Summer,Paris,M
+"Swimming Men's 1,200 metres Freestyle",Swimming,1896,Summer,Athina,M
+"Swimming Men's 1,500 metres Freestyle",Swimming,2016,Summer,Rio de Janeiro,M
+Swimming Men's 10 kilometres Open Water,Swimming,2016,Summer,Rio de Janeiro,M
+Swimming Men's 100 Yard Backstroke,Swimming,1904,Summer,St. Louis,M
+Swimming Men's 100 metres Backstroke,Swimming,2016,Summer,Rio de Janeiro,M
+Swimming Men's 100 metres Breaststroke,Swimming,2016,Summer,Rio de Janeiro,M
+Swimming Men's 100 metres Butterfly,Swimming,2016,Summer,Rio de Janeiro,M
+Swimming Men's 100 metres Freestyle,Swimming,2016,Summer,Rio de Janeiro,M
+Swimming Men's 100 metres Freestyle For Sailors,Swimming,1896,Summer,Athina,M
+Swimming Men's 100 yard Freestyle,Swimming,1904,Summer,St. Louis,M
+Swimming Men's 200 metres Backstroke,Swimming,2016,Summer,Rio de Janeiro,M
+Swimming Men's 200 metres Breaststroke,Swimming,2016,Summer,Rio de Janeiro,M
+Swimming Men's 200 metres Butterfly,Swimming,2016,Summer,Rio de Janeiro,M
+Swimming Men's 200 metres Freestyle,Swimming,2016,Summer,Rio de Janeiro,M
+Swimming Men's 200 metres Individual Medley,Swimming,2016,Summer,Rio de Janeiro,M
+Swimming Men's 200 metres Obstacle Course,Swimming,1900,Summer,Paris,M
+Swimming Men's 200 metres Team Swimming,Swimming,1900,Summer,Paris,M
+Swimming Men's 220 yard Freestyle,Swimming,1904,Summer,St. Louis,M
+Swimming Men's 4 x 100 metres Freestyle Relay,Swimming,2016,Summer,Rio de Janeiro,M
+Swimming Men's 4 x 100 metres Medley Relay,Swimming,2016,Summer,Rio de Janeiro,M
+Swimming Men's 4 x 200 metres Freestyle Relay,Swimming,2016,Summer,Rio de Janeiro,M
+Swimming Men's 4 x 250 metres Freestyle Relay,Swimming,1906,Summer,Athina,M
+Swimming Men's 4 x 50 Yard Freestyle Relay,Swimming,1904,Summer,St. Louis,M
+"Swimming Men's 4,000 metres Freestyle",Swimming,1900,Summer,Paris,M
+Swimming Men's 400 metres Breaststroke,Swimming,1920,Summer,Antwerpen,M
+Swimming Men's 400 metres Freestyle,Swimming,2016,Summer,Rio de Janeiro,M
+Swimming Men's 400 metres Individual Medley,Swimming,2016,Summer,Rio de Janeiro,M
+Swimming Men's 440 Yard Breaststroke,Swimming,1904,Summer,St. Louis,M
+Swimming Men's 440 yard Freestyle,Swimming,1904,Summer,St. Louis,M
+Swimming Men's 50 metres Freestyle,Swimming,2016,Summer,Rio de Janeiro,M
+Swimming Men's 50 yard Freestyle,Swimming,1904,Summer,St. Louis,M
+Swimming Men's 500 metres Freestyle,Swimming,1896,Summer,Athina,M
+Swimming Men's 880 yard Freestyle,Swimming,1904,Summer,St. Louis,M
+Swimming Men's One Mile Freestyle,Swimming,1906,Summer,Athina,M
+Swimming Men's Plunge For Distance,Swimming,1904,Summer,St. Louis,M
+Swimming Men's Underwater Swimming,Swimming,1900,Summer,Paris,M
+Swimming Women's 10 kilometres Open Water,Swimming,2016,Summer,Rio de Janeiro,F
+Swimming Women's 100 metres Backstroke,Swimming,2016,Summer,Rio de Janeiro,F
+Swimming Women's 100 metres Breaststroke,Swimming,2016,Summer,Rio de Janeiro,F
+Swimming Women's 100 metres Butterfly,Swimming,2016,Summer,Rio de Janeiro,F
+Swimming Women's 100 metres Freestyle,Swimming,2016,Summer,Rio de Janeiro,F
+Swimming Women's 200 metres Backstroke,Swimming,2016,Summer,Rio de Janeiro,F
+Swimming Women's 200 metres Breaststroke,Swimming,2016,Summer,Rio de Janeiro,F
+Swimming Women's 200 metres Butterfly,Swimming,2016,Summer,Rio de Janeiro,F
+Swimming Women's 200 metres Freestyle,Swimming,2016,Summer,Rio de Janeiro,F
+Swimming Women's 200 metres Individual Medley,Swimming,2016,Summer,Rio de Janeiro,F
+Swimming Women's 300 metres Freestyle,Swimming,1920,Summer,Antwerpen,F
+Swimming Women's 4 x 100 metres Freestyle Relay,Swimming,2016,Summer,Rio de Janeiro,F
+Swimming Women's 4 x 100 metres Medley Relay,Swimming,2016,Summer,Rio de Janeiro,F
+Swimming Women's 4 x 200 metres Freestyle Relay,Swimming,2016,Summer,Rio de Janeiro,F
+Swimming Women's 400 metres Freestyle,Swimming,2016,Summer,Rio de Janeiro,F
+Swimming Women's 400 metres Individual Medley,Swimming,2016,Summer,Rio de Janeiro,F
+Swimming Women's 50 metres Freestyle,Swimming,2016,Summer,Rio de Janeiro,F
+Swimming Women's 800 metres Freestyle,Swimming,2016,Summer,Rio de Janeiro,F
+Synchronized Swimming Women's Duet,Synchronized Swimming,2016,Summer,Rio de Janeiro,F
+Synchronized Swimming Women's Solo,Synchronized Swimming,1992,Summer,Barcelona,F
+Synchronized Swimming Women's Team,Synchronized Swimming,2016,Summer,Rio de Janeiro,F
+Table Tennis Men's Doubles,Table Tennis,2004,Summer,Athina,M
+Table Tennis Men's Singles,Table Tennis,2016,Summer,Rio de Janeiro,M
+Table Tennis Men's Team,Table Tennis,2016,Summer,Rio de Janeiro,M
+Table Tennis Women's Doubles,Table Tennis,2004,Summer,Athina,F
+Table Tennis Women's Singles,Table Tennis,2016,Summer,Rio de Janeiro,F
+Table Tennis Women's Team,Table Tennis,2016,Summer,Rio de Janeiro,F
+Taekwondo Men's Featherweight,Taekwondo,2016,Summer,Rio de Janeiro,M
+Taekwondo Men's Flyweight,Taekwondo,2016,Summer,Rio de Janeiro,M
+Taekwondo Men's Heavyweight,Taekwondo,2016,Summer,Rio de Janeiro,M
+Taekwondo Men's Welterweight,Taekwondo,2016,Summer,Rio de Janeiro,M
+Taekwondo Women's Featherweight,Taekwondo,2016,Summer,Rio de Janeiro,F
+Taekwondo Women's Flyweight,Taekwondo,2016,Summer,Rio de Janeiro,F
+Taekwondo Women's Heavyweight,Taekwondo,2016,Summer,Rio de Janeiro,F
+Taekwondo Women's Welterweight,Taekwondo,2016,Summer,Rio de Janeiro,F
+Tennis Men's Doubles,Tennis,2016,Summer,Rio de Janeiro,M
+"Tennis Men's Doubles, Covered Courts",Tennis,1912,Summer,Stockholm,M
+Tennis Men's Singles,Tennis,2016,Summer,Rio de Janeiro,M
+"Tennis Men's Singles, Covered Courts",Tennis,1912,Summer,Stockholm,M
+Tennis Mixed Doubles,Tennis,2016,Summer,Rio de Janeiro,F
+"Tennis Mixed Doubles, Covered Courts",Tennis,1912,Summer,Stockholm,F
+Tennis Women's Doubles,Tennis,2016,Summer,Rio de Janeiro,F
+Tennis Women's Singles,Tennis,2016,Summer,Rio de Janeiro,F
+"Tennis Women's Singles, Covered Courts",Tennis,1912,Summer,Stockholm,F
+Trampolining Men's Individual,Trampolining,2016,Summer,Rio de Janeiro,M
+Trampolining Women's Individual,Trampolining,2016,Summer,Rio de Janeiro,F
+Triathlon Men's Olympic Distance,Triathlon,2016,Summer,Rio de Janeiro,M
+Triathlon Women's Olympic Distance,Triathlon,2016,Summer,Rio de Janeiro,F
+Tug-Of-War Men's Tug-Of-War,Tug-Of-War,1920,Summer,Antwerpen,M
+Volleyball Men's Volleyball,Volleyball,2016,Summer,Rio de Janeiro,M
+Volleyball Women's Volleyball,Volleyball,2016,Summer,Rio de Janeiro,F
+Water Polo Men's Water Polo,Water Polo,2016,Summer,Rio de Janeiro,M
+Water Polo Women's Water Polo,Water Polo,2016,Summer,Rio de Janeiro,F
+Weightlifting Men's All-Around Dumbbell Contest,Weightlifting,1904,Summer,St. Louis,M
+Weightlifting Men's Bantamweight,Weightlifting,2016,Summer,Rio de Janeiro,M
+Weightlifting Men's Featherweight,Weightlifting,2016,Summer,Rio de Janeiro,M
+Weightlifting Men's Flyweight,Weightlifting,1996,Summer,Atlanta,M
+Weightlifting Men's Heavyweight,Weightlifting,2016,Summer,Rio de Janeiro,M
+Weightlifting Men's Heavyweight I,Weightlifting,1996,Summer,Atlanta,M
+Weightlifting Men's Heavyweight II,Weightlifting,1996,Summer,Atlanta,M
+Weightlifting Men's Light-Heavyweight,Weightlifting,2016,Summer,Rio de Janeiro,M
+Weightlifting Men's Lightweight,Weightlifting,2016,Summer,Rio de Janeiro,M
+Weightlifting Men's Middle-Heavyweight,Weightlifting,2016,Summer,Rio de Janeiro,M
+Weightlifting Men's Middleweight,Weightlifting,2016,Summer,Rio de Janeiro,M
+Weightlifting Men's Super-Heavyweight,Weightlifting,2016,Summer,Rio de Janeiro,M
+"Weightlifting Men's Unlimited, One Hand",Weightlifting,1906,Summer,Athina,M
+"Weightlifting Men's Unlimited, Two Hands",Weightlifting,1906,Summer,Athina,M
+Weightlifting Women's Featherweight,Weightlifting,2016,Summer,Rio de Janeiro,F
+Weightlifting Women's Flyweight,Weightlifting,2016,Summer,Rio de Janeiro,F
+Weightlifting Women's Heavyweight,Weightlifting,2016,Summer,Rio de Janeiro,F
+Weightlifting Women's Light-Heavyweight,Weightlifting,2016,Summer,Rio de Janeiro,F
+Weightlifting Women's Lightweight,Weightlifting,2016,Summer,Rio de Janeiro,F
+Weightlifting Women's Middleweight,Weightlifting,2016,Summer,Rio de Janeiro,F
+Weightlifting Women's Super-Heavyweight,Weightlifting,2016,Summer,Rio de Janeiro,F
+"Wrestling Men's All-Around, Greco-Roman",Wrestling,1906,Summer,Athina,M
+"Wrestling Men's Bantamweight, Freestyle",Wrestling,2000,Summer,Sydney,M
+"Wrestling Men's Bantamweight, Greco-Roman",Wrestling,2000,Summer,Sydney,M
+"Wrestling Men's Featherweight, Freestyle",Wrestling,2016,Summer,Rio de Janeiro,M
+"Wrestling Men's Featherweight, Greco-Roman",Wrestling,2016,Summer,Rio de Janeiro,M
+"Wrestling Men's Flyweight, Freestyle",Wrestling,1996,Summer,Atlanta,M
+"Wrestling Men's Flyweight, Greco-Roman",Wrestling,1996,Summer,Atlanta,M
+"Wrestling Men's Heavyweight, Freestyle",Wrestling,2016,Summer,Rio de Janeiro,M
+"Wrestling Men's Heavyweight, Greco-Roman",Wrestling,2016,Summer,Rio de Janeiro,M
+"Wrestling Men's Light-Flyweight, Freestyle",Wrestling,1996,Summer,Atlanta,M
+"Wrestling Men's Light-Flyweight, Greco-Roman",Wrestling,1996,Summer,Atlanta,M
+"Wrestling Men's Light-Heavyweight, Freestyle",Wrestling,2016,Summer,Rio de Janeiro,M
+"Wrestling Men's Light-Heavyweight, Greco-Roman",Wrestling,2016,Summer,Rio de Janeiro,M
+"Wrestling Men's Lightweight, Freestyle",Wrestling,2012,Summer,London,M
+"Wrestling Men's Lightweight, Greco-Roman",Wrestling,2012,Summer,London,M
+"Wrestling Men's Middleweight A, Greco-Roman",Wrestling,1912,Summer,Stockholm,M
+"Wrestling Men's Middleweight B, Greco-Roman",Wrestling,1912,Summer,Stockholm,M
+"Wrestling Men's Middleweight, Freestyle",Wrestling,2016,Summer,Rio de Janeiro,M
+"Wrestling Men's Middleweight, Greco-Roman",Wrestling,2016,Summer,Rio de Janeiro,M
+"Wrestling Men's Super-Heavyweight, Freestyle",Wrestling,2016,Summer,Rio de Janeiro,M
+"Wrestling Men's Super-Heavyweight, Greco-Roman",Wrestling,2016,Summer,Rio de Janeiro,M
+"Wrestling Men's Unlimited Class, Greco-Roman",Wrestling,1896,Summer,Athina,M
+"Wrestling Men's Welterweight, Freestyle",Wrestling,2016,Summer,Rio de Janeiro,M
+"Wrestling Men's Welterweight, Greco-Roman",Wrestling,2016,Summer,Rio de Janeiro,M
+"Wrestling Women's Featherweight, Freestyle",Wrestling,2016,Summer,Rio de Janeiro,F
+"Wrestling Women's Flyweight, Freestyle",Wrestling,2016,Summer,Rio de Janeiro,F
+"Wrestling Women's Heavyweight, Freestyle",Wrestling,2016,Summer,Rio de Janeiro,F
+"Wrestling Women's Light-Heavyweight, Freestyle",Wrestling,2016,Summer,Rio de Janeiro,F
+"Wrestling Women's Lightweight, Freestyle",Wrestling,2016,Summer,Rio de Janeiro,F
+"Wrestling Women's Middleweight, Freestyle",Wrestling,2016,Summer,Rio de Janeiro,F

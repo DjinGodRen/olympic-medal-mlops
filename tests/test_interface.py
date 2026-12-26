@@ -3,7 +3,7 @@ import pandas as pd
 from pathlib import Path
 from types import SimpleNamespace
 
-from src.interface import add_historical_event_rates, parse_athlete_query, parse_with_llm, predict_from_query, validate_athlete_input
+from src.interface import add_historical_event_rates, make_example_question, parse_athlete_query, parse_with_llm, predict_from_query, validate_athlete_input
 
 
 COMPLETE_QUERY = (
@@ -46,6 +46,17 @@ def test_parser_extracts_complete_sample(monkeypatch):
     )
     assert out_of_scope["status"] == "out_of_scope"
 
+    catalog = pd.read_csv(Path(__file__).parents[1] / "data" / "event_examples.csv")
+    assert not catalog.empty
+    assert catalog["Event"].is_unique
+    for event in catalog.to_dict("records"):
+        example = parse_athlete_query(make_example_question(event))
+        missing, outside_scope = validate_athlete_input(example)
+        assert not missing, (event["Event"], missing)
+        assert not outside_scope, event["Event"]
+        for field in ("Sex", "Year", "Season", "City", "Sport", "Event"):
+            assert example[field] == event[field], (field, event["Event"])
+
 
 def test_history_lookup_and_local_confirmation(monkeypatch):
     parsed = {
@@ -80,3 +91,15 @@ def test_history_lookup_and_local_confirmation(monkeypatch):
     pending = predict_from_query(COMPLETE_QUERY, Path("does-not-exist.joblib"))
     assert pending["status"] == "confirmation_required"
     assert pending["parsed"]["Age"] == 24
+
+    from streamlit.testing.v1 import AppTest
+
+    root = Path(__file__).parents[1]
+    monkeypatch.syspath_prepend(str(root / "src"))
+    app = AppTest.from_file(str(root / "src" / "app.py"), default_timeout=30).run()
+    assert not app.exception
+    app.selectbox[0].select("Speed Skating Women's 1,000 metres").run()
+    assert not app.exception
+    next(button for button in app.button if button.label == "Use this example").click().run()
+    assert not app.exception
+    assert "Speed Skating Women's 1,000 metres" in app.text_area[0].value

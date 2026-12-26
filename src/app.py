@@ -4,15 +4,17 @@ import json
 import os
 from pathlib import Path
 
+import pandas as pd
 import streamlit as st
 from dotenv import load_dotenv
 
-from interface import generate_llm_response, predict_from_fields, predict_from_query
+from interface import generate_llm_response, make_example_question, predict_from_fields, predict_from_query
 
 
 ROOT = Path(__file__).resolve().parent.parent
 MODEL_PATH = ROOT / "models" / "olympic_medal_model.joblib"
 HISTORY_PATH = ROOT / "data" / "processed" / "history_lookup.csv"
+EXAMPLES_PATH = ROOT / "data" / "event_examples.csv"
 load_dotenv(ROOT / ".env")
 
 st.set_page_config(page_title="Olympic Medal Predictor", page_icon="🏅")
@@ -22,8 +24,49 @@ st.write(
     "The model predicts whether an athlete-event record is likely to win a medal."
 )
 
+with st.expander("Required details and event examples"):
+    st.markdown(
+        """
+- **Sex:** The dataset's recorded category, `M` or `F`; for example, `sex M`.
+- **Age:** Athlete's age in years; for example, `age 24`.
+- **Height:** Height in centimetres; for example, `height 188 cm`.
+- **Weight:** Weight in kilograms; for example, `weight 79.4 kg`.
+- **Region:** Dataset country or region label; for example, `region USA`.
+- **Year:** Olympic Games year being predicted; for example, `year 2016`.
+- **Season:** `Summer` or `Winter`; for example, `season Summer`.
+- **City:** Olympic host city, not the athlete's hometown; for example, `city Rio de Janeiro`.
+- **Sport:** Dataset sport label; for example, `sport "Athletics"`.
+- **Event:** Exact dataset event label; for example, `event "Athletics Men's 100 metres"`.
+- **Prior Olympic medals:** Number won before these Games; for example, `prior Olympic medals 0`. National medals do not count.
+- **Prior Olympic Games:** Number of Games attended before these Games; for example, `prior Olympic Games 0` for a debut.
+        """
+    )
+    st.caption(
+        "These examples describe fictional athletes in historical Games. Some events are no longer "
+        "contested, and USA is an illustrative region that may not have competed in every event. "
+        "The classifier was trained on Games from 1960 through 2008, so examples outside that period "
+        "may be less representative. Race times and non-Olympic results are not used by this model. "
+        "The language model can misread details; review its extraction before confirming."
+    )
+    if EXAMPLES_PATH.exists():
+        examples = pd.read_csv(EXAMPLES_PATH)
+        event_names = examples["Event"].tolist()
+        default_event = "Athletics Men's 100 metres"
+        default_index = event_names.index(default_event) if default_event in event_names else 0
+        selected = st.selectbox("Choose a historical Olympic event", event_names, index=default_index)
+        event = examples.loc[examples["Event"] == selected].iloc[0].to_dict()
+        example = make_example_question(event)
+        st.code(example, language=None)
+        if st.button("Use this example"):
+            st.session_state["athlete_query"] = example
+            st.session_state.pop("review_query", None)
+            st.session_state.pop("review_json", None)
+    else:
+        st.warning("Event examples are missing. Run preprocessing to generate the example catalog.")
+
 query = st.text_area(
     "Athlete query",
+    key="athlete_query",
     placeholder=(
         "A 24-year-old male, height 180 cm, weight 75 kg, region United States, "
         "Summer 2016, sport Swimming, event 100m Freestyle, previous Olympic medals 1, "

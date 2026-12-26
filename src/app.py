@@ -29,9 +29,9 @@ with st.expander("Required details and event examples"):
         """
 - **Sex:** The dataset's recorded category, `M` or `F`; for example, `sex M`.
 - **Age:** Athlete's age in years; for example, `age 24`.
-- **Height:** Height in centimetres; for example, `height 188 cm`.
-- **Weight:** Weight in kilograms; for example, `weight 79.4 kg`.
-- **Region:** Dataset country or region label; for example, `region USA`.
+- **Height:** Height in centimetres; for example, `height 188 cm` or `6'2"`.
+- **Weight:** Weight in kilograms; for example, `weight 79.4 kg` or `175 lbs`.
+- **Region:** Country or region represented at the Games; for example, `region USA`. A hometown does not always determine the team represented.
 - **Year:** Olympic Games year being predicted; for example, `year 2016`.
 - **Season:** `Summer` or `Winter`; for example, `season Summer`.
 - **City:** Olympic host city, not the athlete's hometown; for example, `city Rio de Janeiro`.
@@ -68,9 +68,9 @@ query = st.text_area(
     "Athlete query",
     key="athlete_query",
     placeholder=(
-        "A 24-year-old male, height 180 cm, weight 75 kg, region United States, "
-        "Summer 2016, sport Swimming, event 100m Freestyle, previous Olympic medals 1, "
-        "prior Olympic Games 2."
+        'A 24-year-old male, height 188 cm, weight 79.4 kg, region USA, year 2016, '
+        'season Summer, city Rio de Janeiro, sport "Athletics", '
+        'event "Athletics Men\'s 100 metres", prior Olympic medals 0, prior Olympic Games 0.'
     ),
 )
 

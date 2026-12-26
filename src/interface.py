@@ -34,6 +34,79 @@ def make_example_question(event: Mapping[str, object]) -> str:
     )
 
 
+def apply_explicit_query_details(text: str, parsed: dict) -> dict:
+    result = parsed.copy()
+    lowered = text.lower()
+
+    heights = re.findall(
+        r"\b([3-8])\s*(?:'|ft\.?|feet)\s*(\d{1,2})(?:\s*(?:\"|in(?:ches)?\.?))?",
+        lowered,
+    )
+    if heights:
+        if len(heights) == 1 and int(heights[0][1]) < 12:
+            feet, inches = (int(value) for value in heights[0])
+            height_cm = round((feet * 12 + inches) * 2.54, 2)
+            metric_heights = re.findall(r"\b(\d{2,3}(?:\.\d+)?)\s*(?:cm|centimet(?:er|re)s?)\b", lowered)
+            result["Height"] = (
+                height_cm
+                if len(metric_heights) <= 1 and (
+                    not metric_heights or abs(float(metric_heights[0]) - height_cm) <= 1
+                )
+                else None
+            )
+        else:
+            result["Height"] = None
+
+    weights = re.findall(r"\b(\d{2,3}(?:\.\d+)?)\s*(?:lbs?|pounds?)\b", lowered)
+    if weights:
+        metric_weights = re.findall(r"\b(\d{2,3}(?:\.\d+)?)\s*(?:kg|kilograms?)\b", lowered)
+        weight_kg = round(float(weights[0]) * 0.45359237, 2)
+        result["Weight"] = (
+            weight_kg
+            if len(weights) == 1 and len(metric_weights) <= 1 and (
+                not metric_weights or abs(float(metric_weights[0]) - weight_kg) <= 0.5
+            )
+            else None
+        )
+
+    if re.search(r"\bfrom\b[^.;\n]{0,80}\bunited states\b", lowered):
+        other_team = re.search(
+            r"\b(?:representing|represents|competing for|competes for)\s+"
+            r"(?!(?:the\s+)?(?:united states|usa)\b)(?:the\s+)?[a-z]",
+            lowered,
+        )
+        if other_team and result.get("Region") in ("United States", "USA"):
+            result["Region"] = None
+        elif not other_team and result.get("Region") in (None, "United States", "USA"):
+            result["Region"] = "USA"
+
+    debut = re.search(
+        r"\bnever\s+(?:\w+\s+){0,3}(?:participated|competed|appeared)\s+"
+        r"(?:in|at)\s+(?:the\s+)?olympic(?:\s+games)?\b",
+        lowered,
+    )
+    if debut:
+        patterns = {
+            "PriorAthleteMedals": r"(?:previous|prior|past)\s+(?:olympic\s+)?medals?\s*(?:of|:)?\s*(\d+)",
+            "PriorGamesParticipated": r"(?:previous|prior|past)\s+(?:olympic\s+)?games?\s*(?:of|:)?\s*(\d+)",
+        }
+        for field, pattern in patterns.items():
+            stated = re.search(pattern, lowered)
+            result[field] = None if stated and int(stated.group(1)) > 0 else 0
+        if re.search(r"\b(?:won|earned)\s+(?:an?\s+|the\s+)?olympic\s+medal\b", lowered):
+            result["PriorAthleteMedals"] = None
+
+    sprint = re.search(r"\b100\s*(?:m|meters?|metres?)\s+(?:dash|sprint)\b", lowered)
+    prefix = lowered[max(0, sprint.start() - 24):sprint.start()] if sprint else ""
+    if sprint and not re.search(r"\b(?:not|never)\b", prefix) and result.get("Sex") in ("M", "F"):
+        if result.get("Sport") is None:
+            result["Sport"] = "Athletics"
+        category = "Men's" if result["Sex"] == "M" else "Women's"
+        if result.get("Sport") in ("Athletics", "Running") and result.get("Event") is None:
+            result["Event"] = f"Athletics {category} 100 metres"
+    return result
+
+
 def parse_athlete_query(text: str) -> dict:
     lowered = text.lower()
     data = {
@@ -93,7 +166,7 @@ def parse_athlete_query(text: str) -> dict:
         event_match = re.search(r"(?:event|competing in)\s+(?:is\s+)?([A-Za-z0-9][A-Za-z0-9 .'-]*)", text)
     if event_match:
         data["Event"] = event_match.group(1).strip().rstrip(".")
-    return data
+    return apply_explicit_query_details(text, data)
 
 
 def validate_athlete_input(parsed: dict) -> tuple[list[str], bool]:
@@ -171,7 +244,7 @@ def parse_with_llm(text: str) -> dict:
         parsed = json.loads(completed.stdout)
         if not isinstance(parsed, dict):
             raise ValueError("Local language model did not return a JSON object.")
-        return parsed
+        return apply_explicit_query_details(text, parsed)
     api_key = os.getenv("NEBIUS_API_KEY")
     if not api_key or OpenAI is None:
         return parse_athlete_query(text)
@@ -196,7 +269,10 @@ def parse_with_llm(text: str) -> dict:
     content = response.choices[0].message.content
     if not content:
         raise ValueError("Nebius returned an empty feature-parsing response.")
-    return json.loads(content)
+    parsed = json.loads(content)
+    if not isinstance(parsed, dict):
+        raise ValueError("Nebius did not return a JSON object.")
+    return apply_explicit_query_details(text, parsed)
 
 
 def generate_llm_response(result: dict) -> str:

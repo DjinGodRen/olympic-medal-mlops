@@ -189,6 +189,8 @@ Missing fields produce a clarification request. Out-of-scope questions, such emp
 
 In the app, open **Required details and event examples** for descriptions of every input and a selectable fictional question for each historical event in the dataset. Examples use a historical Games and host city, not necessarily a currently contested event. Review extracted values before predicting. The tracked `data/event_examples.csv` catalog is rebuilt from the raw dataset by preprocessing; the model does not use race times or non-Olympic results.
 
+The parser recognizes common feet-and-inches and pounds shorthand and converts it to centimetres and kilograms. Explicit statements that an athlete has never participated in the Olympics are treated as zero prior Olympic Games and medals; national competition results are not Olympic history. A US hometown may be interpreted as `USA`, so confirm the country represented. Olympic year and host city still need to be supplied when absent.
+
 ## Testing
 
 ```powershell

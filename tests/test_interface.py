@@ -57,6 +57,63 @@ def test_parser_extracts_complete_sample(monkeypatch):
         for field in ("Sex", "Year", "Season", "City", "Sport", "Event"):
             assert example[field] == event[field], (field, event["Event"])
 
+    shorthand = (
+        "I'm a 26-year-old woman from Austin, Texas, United States. "
+        "I run a 100 meter dash and have never participated in the Olympic Games, "
+        "only national events. I'm 5'10\" and 160lbs and won silver nationally."
+    )
+    expected = {
+        "Sex": "F", "Age": 26, "Height": 177.8, "Weight": 72.57, "Region": "USA",
+        "Sport": "Athletics", "Event": "Athletics Women's 100 metres",
+        "PriorAthleteMedals": 0, "PriorGamesParticipated": 0,
+    }
+    parsed = parse_athlete_query(shorthand)
+    for field, value in expected.items():
+        assert parsed[field] == value, field
+    assert set(validate_athlete_input(parsed)[0]) == {"Year", "Season", "City"}
+
+    monkeypatch.setenv("OLYMPIC_LLM_BACKEND", "local")
+    monkeypatch.setenv("OLYMPIC_LLM_PYTHON", "local-python")
+    monkeypatch.setattr(
+        "src.interface.subprocess.run",
+        lambda *args, **kwargs: SimpleNamespace(
+            returncode=0,
+            stdout=json.dumps(expected | {"Height": 5, "Weight": 160, "PriorGamesParticipated": 1}),
+            stderr="",
+        ),
+    )
+    parsed = parse_with_llm(shorthand)
+    for field, value in expected.items():
+        assert parsed[field] == value, field
+    assert set(validate_athlete_input(parsed)[0]) == {"Year", "Season", "City"}
+
+    conflict = parse_athlete_query(
+        "I never participated in the Olympic Games, but prior Olympic Games 2."
+    )
+    assert conflict["PriorGamesParticipated"] is None
+    national_only = parse_athlete_query("I won silver at national championships.")
+    assert national_only["PriorAthleteMedals"] is None
+    ambiguous = parse_athlete_query("I am 5'10\" or 6'1\" and weigh 160lbs or 180lbs.")
+    assert ambiguous["Height"] is None
+    assert ambiguous["Weight"] is None
+    mixed_units = parse_athlete_query("height 180 cm or 6'2\"; weight 60 kg or 175lbs.")
+    assert mixed_units["Height"] is None
+    assert mixed_units["Weight"] is None
+    other_event = parse_athlete_query(
+        'Male, event "Athletics Men\'s 200 metres"; I run a 100 meter dash.'
+    )
+    assert other_event["Event"] == "Athletics Men's 200 metres"
+    other_sport = parse_athlete_query("Male, sport Swimming; I run a 100 meter dash.")
+    assert other_sport["Event"] is None
+    other_team = parse_athlete_query(
+        "A man from Austin, Texas, United States representing Canada."
+    )
+    assert other_team["Region"] is None
+    home_team = parse_athlete_query(
+        "A man from Austin, Texas, United States representing the United States."
+    )
+    assert home_team["Region"] == "USA"
+
 
 def test_history_lookup_and_local_confirmation(monkeypatch):
     parsed = {

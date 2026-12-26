@@ -42,13 +42,19 @@ def olympic_frame():
     })
 
 
-def test_preprocessing_pipeline_and_immutability(olympic_frame):
+def test_cleaning_missing_values_and_binary_target(olympic_frame):
     olympic_frame.loc[0, "Sport"] = None
-    original = olympic_frame.copy(deep=True)
     cleaned = clean_olympic_data(olympic_frame)
     assert cleaned["Age"].isna().sum() == 1
     assert cleaned["Weight"].isna().sum() == 1
     assert cleaned.loc[0, "Sport"] == "Unknown"
+    assert set(cleaned["MedalBinary"]) <= {0, 1}
+
+
+def test_preprocessing_pipeline_and_immutability(olympic_frame):
+    olympic_frame.loc[0, "Sport"] = None
+    original = olympic_frame.copy(deep=True)
+    cleaned = clean_olympic_data(olympic_frame)
     features = cleaned.drop(columns=["MedalBinary", "ID", "Name", "Medal", "Games", "Team", "NOC"])
     model = pipeline()
     model.fit(features, cleaned["MedalBinary"])
@@ -61,7 +67,6 @@ def test_preprocessing_pipeline_and_immutability(olympic_frame):
     assert np.allclose(np.nanmean(numeric, axis=0), 0, atol=1e-7)
     assert np.allclose(np.nanstd(numeric[:, :3], axis=0), 1, atol=1e-7)
     assert np.allclose(np.nanstd(numeric[:, 3], axis=0), 0, atol=1e-7)
-    assert set(cleaned["MedalBinary"]) <= {0, 1}
     pd.testing.assert_frame_equal(olympic_frame, original)
 
 

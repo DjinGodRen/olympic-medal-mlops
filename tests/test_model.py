@@ -29,6 +29,9 @@ def test_model_meets_known_holdout_threshold():
     metrics = evaluate_predictions(test["MedalBinary"], predictions)
     assert metrics["accuracy"] >= 0.50
     assert metrics["f1"] >= 0.30
+
+
+def test_threshold_is_selected_from_validation_labels():
     threshold, validation_f1 = select_f1_threshold(
         [0, 0, 1, 1],
         [0.1, 0.4, 0.6, 0.9],

@@ -193,15 +193,18 @@ Missing fields produce a clarification request. Out-of-scope questions, such emp
 pytest tests/ -v
 ```
 
-The CI suite is intentionally limited to five high-signal tests to keep startup and execution quick. Each test combines closely related checks:
+The suite contains **eight tests**: four preprocessing, two model, and two interface tests. This is the minimum that matches the separately counted requirements described in the project notes. It retains the earlier checks while separating them into independently reported results:
 
-1. **Natural-language interface** — retains the original complete-query parser test and also checks missing-field and out-of-scope handling plus historical-rate lookup.
-2. **Model validation** — checks output shape/type, a minimum F1 on the known fixture, and that the threshold is selected from validation labels.
-3. **Preprocessing pipeline** — checks missing-value handling, category encoding, numeric scaling, target values, and that the input dataframe is unchanged.
-4. **Historical features** — checks athlete and event history only use earlier Games, excluding results from the prediction's Games.
-5. **Chronological split** — ensures validation and test Games occur after the training period.
+1. Cleaning missing values and creating the binary target.
+2. Preprocessing, encoding, scaling, and input immutability.
+3. Historical features using only prior Games.
+4. Chronological training, validation, and test splits.
+5. Random Forest prediction shape and fixture performance.
+6. Decision threshold selection on validation labels.
+7. Natural-language parsing and invalid or out-of-scope inputs.
+8. Historical lookup, local extraction, and the confirmation requirement.
 
-These are representative regression checks, not exhaustive coverage; the larger number of separate checks was consolidated to reduce CI overhead while retaining the behaviors most important to the modeling decisions.
+An earlier run was reported as **16 tests passed** before related checks were consolidated; individual results from that run are not available in the current records. The eight current tests run independently and do not load the published model files or make LLM API calls. One local run passed in **3.55 seconds**, compared with **3.48 seconds** for the previous five-test suite on the same machine. These single-run timings are not guarantees; CI dependency installation and imports also contribute to startup time.
 
 ## Repository structure
 

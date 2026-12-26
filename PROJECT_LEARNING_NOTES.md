@@ -111,7 +111,7 @@ The intended flow is: user description → feature extraction → validation and
 
 We verified a local prediction using the fallback parser. A live Nebius call and the complete deployment were not established by that check. Before relying on the app, verify API credentials, input validation, exact region/event matching, and behavior on ambiguous or out-of-range values. The previous demonstration used values that did not match the historical lookup and received zero history rates, so it was a smoke test rather than evidence of high-quality predictions.
 
-## 9. Why five tests?
+## 9. Balancing test requirements and runtime
 
 You asked to reduce the suite from 16 tests to five and document the choices. Related assertions were consolidated:
 
@@ -121,9 +121,9 @@ You asked to reduce the suite from 16 tests to five and document the choices. Re
 4. Prior-Games-only athlete and event history.
 5. Chronological training/validation/test ordering.
 
-The reduced suite passed locally: **5 tests passed**. The previously observed run was about 2.8 seconds in the available environment; GitHub startup and dependency installation can take longer and were not measured here.
+The reduced suite passed locally: **5 tests passed**. The previously observed run was about 2.8 seconds in the available environment; GitHub startup and dependency installation can take longer.
 
-**Tradeoff:** combining assertions into fewer tests reduces the test count but not necessarily startup time, and a failure can hide later assertions in the same test. The original capstone rubric separately requests at least four preprocessing tests, two model tests, and two interface tests: **five total tests cannot satisfy those individual minimum counts**. Restore separate tests if strict rubric compliance is more important than the five-test limit.
+**Tradeoff:** combining assertions into fewer tests reduces the test count but not necessarily startup time, and a failure can hide later assertions in the same test. The original capstone rubric separately requests at least four preprocessing tests, two model tests, and two interface tests. We therefore split the retained checks into **eight tests**: the minimum satisfying those stated counts. The tests use small fixtures rather than loading the full dataset or published models. See the README for their current coverage and the earlier run's available results.
 
 ## 10. What to learn from the process
 
@@ -143,6 +143,6 @@ The reduced suite passed locally: **5 tests passed**. The previously observed ru
 3. Compare models on F1, precision, recall, calibration, and relevant sport or region subgroups.
 4. Validate the LLM interface with real provider responses and difficult inputs; do not send secrets to the repository.
 5. Configure a shareable DVC remote, verify a fresh clone, and create the public repository and demo required by the capstone.
-6. If the assignment's test-count rubric applies, restore the separately counted tests.
+6. Review the complete assignment rubric for requirements beyond the test counts.
 
 For project-specific commands and the current configuration, see [README.md](README.md).

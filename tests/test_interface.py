@@ -6,14 +6,17 @@ from types import SimpleNamespace
 from src.interface import add_historical_event_rates, parse_athlete_query, parse_with_llm, predict_from_query, validate_athlete_input
 
 
+COMPLETE_QUERY = (
+    "A 24-year-old male, height 180 cm, weight 75 kg, country United States, "
+    "Summer, year 2016, sport Swimming, event 100m Freestyle, city Rio, "
+    "previous Olympic medals 2, prior Olympic Games 3."
+)
+
+
 def test_parser_extracts_complete_sample(monkeypatch):
     monkeypatch.delenv("NEBIUS_API_KEY", raising=False)
-    text = (
-        "A 24-year-old male, height 180 cm, weight 75 kg, country United States, "
-        "Summer, year 2016, sport Swimming, event 100m Freestyle, city Rio, "
-        "previous Olympic medals 2, prior Olympic Games 3."
-    )
-    parsed = parse_athlete_query(text)
+    monkeypatch.delenv("OLYMPIC_LLM_BACKEND", raising=False)
+    parsed = parse_athlete_query(COMPLETE_QUERY)
     assert parsed["Sex"] == "M"
     assert parsed["Age"] == 24
     assert parsed["Height"] == 180
@@ -30,7 +33,6 @@ def test_parser_extracts_complete_sample(monkeypatch):
     assert "Age" in invalid_fields
     assert "PriorGamesParticipated" in invalid_fields
 
-    monkeypatch.delenv("NEBIUS_API_KEY", raising=False)
     incomplete = predict_from_query(
         "A 24-year-old swimmer",
         Path("models/olympic_medal_model.joblib"),
@@ -44,6 +46,8 @@ def test_parser_extracts_complete_sample(monkeypatch):
     )
     assert out_of_scope["status"] == "out_of_scope"
 
+
+def test_history_lookup_and_local_confirmation(monkeypatch):
     parsed = {
         "Year": 2016,
         "Season": "Summer",
@@ -71,8 +75,8 @@ def test_parser_extracts_complete_sample(monkeypatch):
     )
     assert parse_with_llm("A 24-year-old female athlete") == expected
 
-    complete = parse_athlete_query(text)
+    complete = parse_athlete_query(COMPLETE_QUERY)
     monkeypatch.setattr("src.interface.parse_with_llm", lambda _: complete)
-    pending = predict_from_query(text, Path("does-not-exist.joblib"))
+    pending = predict_from_query(COMPLETE_QUERY, Path("does-not-exist.joblib"))
     assert pending["status"] == "confirmation_required"
     assert pending["parsed"]["Age"] == 24

@@ -187,9 +187,15 @@ The user supplies an athlete description in plain English, including prior Olymp
 
 Missing fields produce a clarification request. Out-of-scope questions, such employment or medical questions, are rejected. Ambiguous or invalid numeric values should be corrected by clarifying questions rather than sent as predictions.
 
-In the app, open **Required details and event examples** for descriptions of every input and a selectable fictional question for each historical event in the dataset. Examples use a historical Games and host city, not necessarily a currently contested event. Review extracted values before predicting. The tracked `data/event_examples.csv` catalog is rebuilt from the raw dataset by preprocessing; the model does not use race times or non-Olympic results.
+### User-suggested improvements
 
-The parser recognizes common feet-and-inches and pounds shorthand and converts it to centimetres and kilograms. Explicit statements that an athlete has never participated in the Olympics are treated as zero prior Olympic Games and medals; national competition results are not Olympic history. A US hometown may be interpreted as `USA`, so confirm the country represented. Olympic year and host city still need to be supplied when absent.
+- **Everyday measurements:** The parser recognizes common shorthand such as `6'2"` and `175 lbs`, converting it to centimetres and kilograms. Conflicting measurements need clarification.
+- **Athlete location:** A US hometown can be interpreted as `USA`, but a hometown or state does not establish which country an athlete represents. Confirm the region; the required city is the Olympic host city, not the athlete's hometown.
+- **Olympic and national history:** An explicit statement that an athlete has never participated in the Olympics can be interpreted as zero prior Olympic Games and medals. National meets and medals are not counted as Olympic history.
+- **Event guidance:** Open **Required details and event examples** in the app for descriptions of the required inputs and a selectable fictional question for each historical event in the dataset. The parser can recognize a `100 meter dash` as an Athletics event when the recorded sex is supplied. Historical examples use an actual Games and host city, but the event might not be contested today.
+- **Race times and national results:** These details are not currently model inputs. Supporting them in predictions would require trustworthy pre-event data, retraining, and a new evaluation; merely mentioning them does not affect the score.
+
+The tracked `data/event_examples.csv` catalog is rebuilt from the raw dataset by preprocessing. Review extracted fields before predicting; the local language model can still misread details. Olympic year, season, and host city must be supplied when missing.
 
 ## Testing
 

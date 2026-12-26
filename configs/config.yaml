@@ -1,0 +1,42 @@
+paths:
+  raw_data: data/raw/athlete_events.csv
+  noc_regions: data/raw/noc_regions.csv
+  processed_dir: data/processed
+  history_lookup: data/processed/history_lookup.csv
+  model: models/olympic_medal_model.joblib
+  metrics: reports/metrics.json
+  experiment_comparison: reports/experiment_comparison.csv
+  tracking_uri: mlruns
+
+data:
+  target: MedalBinary
+  test_size: 0.20
+  validation_size: 0.20
+  random_state: 42
+  max_rows: 120000
+  games_min_year: 1960
+  train_through_year: 2008
+  validation_through_year: 2012
+  feature_set_version: temporal-history-v2
+  drop_columns: [ID, Name, Medal, Games, Team, NOC]
+
+model:
+  minimum_f1: 0.30
+  minimum_accuracy: 0.60
+  logistic_max_iter: 500
+  class_weight: balanced
+  random_forest_min_samples_leaf: 2
+  gradient_boosting_learning_rate: 0.1
+
+experiments:
+  runs:
+    - {algorithm: logistic_regression, n_estimators: 100}
+    - {algorithm: random_forest, n_estimators: 100}
+    - {algorithm: random_forest, n_estimators: 250}
+    - {algorithm: gradient_boosting, n_estimators: 100}
+    - {algorithm: gradient_boosting, n_estimators: 250}
+
+llm:
+  provider: nebius
+  model: meta-llama/Llama-3.3-70B-Instruct
+  base_url: https://api.tokenfactory.ai/v1

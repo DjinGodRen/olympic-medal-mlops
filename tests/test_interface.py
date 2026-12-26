@@ -1,0 +1,78 @@
+import json
+import pandas as pd
+from pathlib import Path
+from types import SimpleNamespace
+
+from src.interface import add_historical_event_rates, parse_athlete_query, parse_with_llm, predict_from_query, validate_athlete_input
+
+
+def test_parser_extracts_complete_sample(monkeypatch):
+    monkeypatch.delenv("NEBIUS_API_KEY", raising=False)
+    text = (
+        "A 24-year-old male, height 180 cm, weight 75 kg, country United States, "
+        "Summer, year 2016, sport Swimming, event 100m Freestyle, city Rio, "
+        "previous Olympic medals 2, prior Olympic Games 3."
+    )
+    parsed = parse_athlete_query(text)
+    assert parsed["Sex"] == "M"
+    assert parsed["Age"] == 24
+    assert parsed["Height"] == 180
+    assert parsed["Weight"] == 75
+    assert parsed["Region"] == "United States"
+    assert parsed["PriorAthleteMedals"] == 2
+    assert parsed["PriorGamesParticipated"] == 3
+    assert parsed["Year"] == 2016
+    assert parsed["Season"] == "Summer"
+    invalid = parsed.copy()
+    invalid["Age"] = -5
+    invalid["PriorGamesParticipated"] = "not a number"
+    invalid_fields, _ = validate_athlete_input(invalid)
+    assert "Age" in invalid_fields
+    assert "PriorGamesParticipated" in invalid_fields
+
+    monkeypatch.delenv("NEBIUS_API_KEY", raising=False)
+    incomplete = predict_from_query(
+        "A 24-year-old swimmer",
+        Path("models/olympic_medal_model.joblib"),
+    )
+    assert incomplete["status"] == "incomplete"
+    assert "Height" in incomplete["missing"]
+
+    out_of_scope = predict_from_query(
+        "What is this employee's salary?",
+        Path("models/olympic_medal_model.joblib"),
+    )
+    assert out_of_scope["status"] == "out_of_scope"
+
+    parsed = {
+        "Year": 2016,
+        "Season": "Summer",
+        "Event": "100m Freestyle",
+        "Region": "United States",
+    }
+    history = pd.DataFrame([
+        {"Year": 2012, "Season": "Summer", "Event": "100m Freestyle", "Region": "__ALL__", "MedalCount": 3, "EntryCount": 30},
+        {"Year": 2012, "Season": "Summer", "Event": "100m Freestyle", "Region": "United States", "MedalCount": 1, "EntryCount": 3},
+        {"Year": 2016, "Season": "Summer", "Event": "100m Freestyle", "Region": "__ALL__", "MedalCount": 3, "EntryCount": 30},
+        {"Year": 2016, "Season": "Summer", "Event": "100m Freestyle", "Region": "United States", "MedalCount": 1, "EntryCount": 3},
+    ])
+    rates = add_historical_event_rates(parsed, history)
+    assert rates["PriorEventMedalRate"] == 0.1
+    assert rates["PriorRegionEventMedalRate"] == 1 / 3
+
+    monkeypatch.setenv("OLYMPIC_LLM_BACKEND", "local")
+    monkeypatch.setenv("OLYMPIC_LLM_PYTHON", "local-python")
+    expected = {"Sex": "F", "Age": 24}
+    monkeypatch.setattr(
+        "src.interface.subprocess.run",
+        lambda *args, **kwargs: SimpleNamespace(
+            returncode=0, stdout=json.dumps(expected), stderr=""
+        ),
+    )
+    assert parse_with_llm("A 24-year-old female athlete") == expected
+
+    complete = parse_athlete_query(text)
+    monkeypatch.setattr("src.interface.parse_with_llm", lambda _: complete)
+    pending = predict_from_query(text, Path("does-not-exist.joblib"))
+    assert pending["status"] == "confirmation_required"
+    assert pending["parsed"]["Age"] == 24

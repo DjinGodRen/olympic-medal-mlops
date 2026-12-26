@@ -1,0 +1,277 @@
+"""Parse natural-language athlete queries and invoke the Olympic prediction model."""
+
+from __future__ import annotations
+
+import os
+import re
+import json
+import math
+import subprocess
+from pathlib import Path
+
+import joblib
+import pandas as pd
+try:
+    from openai import OpenAI
+except ModuleNotFoundError:
+    OpenAI = None
+
+
+REQUIRED_FIELDS = (
+    "Sex", "Age", "Height", "Weight", "Region", "Year", "Season",
+    "City", "Sport", "Event", "PriorAthleteMedals", "PriorGamesParticipated",
+)
+
+
+def parse_athlete_query(text: str) -> dict:
+    lowered = text.lower()
+    data = {
+        "Sex": None,
+        "Age": None,
+        "Height": None,
+        "Weight": None,
+        "Region": None,
+        "Year": None,
+        "Season": None,
+        "City": None,
+        "Sport": None,
+        "Event": None,
+        "PriorAthleteMedals": None,
+        "PriorGamesParticipated": None,
+    }
+    if re.search(r"\b(female|woman|women|girl)\b", lowered):
+        data["Sex"] = "F"
+    elif re.search(r"\b(male|man|men|boy)\b", lowered):
+        data["Sex"] = "M"
+    for field, pattern in (
+        ("Age", r"(?:age|aged)\s*(?:of\s*)?(\d{1,2})"),
+        ("Height", r"height\s*(?:of\s*)?(\d{3}(?:\.\d+)?)\s*(?:cm)?"),
+        ("Weight", r"weight\s*(?:of\s*)?(\d{2,3}(?:\.\d+)?)\s*(?:kg)?"),
+        ("Year", r"(?:year|in)\s*(19\d{2}|20\d{2})"),
+        ("PriorAthleteMedals", r"(?:previous|prior|past)\s+(?:olympic\s+)?medals?\s*(?:of|:)?\s*(\d+)"),
+        ("PriorGamesParticipated", r"(?:previous|prior|past)\s+(?:olympic\s+)?games?\s*(?:of|:)?\s*(\d+)"),
+    ):
+        match = re.search(pattern, lowered)
+        if match:
+            data[field] = float(match.group(1))
+    if data["Age"] is None:
+        age_match = re.search(r"(\d{1,2})[- ]year[- ]old", lowered)
+        if age_match:
+            data["Age"] = float(age_match.group(1))
+    season_match = re.search(r"\b(summer|winter)\b", lowered)
+    if season_match:
+        data["Season"] = season_match.group(1).title()
+    sport_match = re.search(r"\b(athletics|swimming|gymnastics|basketball|cycling|running|boxing|football|tennis|skiing)\b", lowered)
+    if sport_match:
+        data["Sport"] = sport_match.group(1).title()
+    region_match = re.search(r"(?:region|country|nation)\s+(?:is\s+)?([A-Za-z][A-Za-z .'-]*)", text)
+    if region_match:
+        data["Region"] = region_match.group(1).strip().rstrip(".")
+    city_match = re.search(r"(?:city|hosted in|held in)\s+(?:is\s+)?([A-Za-z][A-Za-z .'-]*)", text)
+    if city_match:
+        data["City"] = city_match.group(1).strip().rstrip(".")
+    event_match = re.search(r"(?:event|competing in)\s+(?:is\s+)?([A-Za-z0-9][A-Za-z0-9 .'-]*)", text)
+    if event_match:
+        data["Event"] = event_match.group(1).strip().rstrip(".")
+    return data
+
+
+def validate_athlete_input(parsed: dict) -> tuple[list[str], bool]:
+    missing = [field for field in REQUIRED_FIELDS if parsed.get(field) is None]
+    for field in ("Region", "City", "Sport", "Event"):
+        value = parsed.get(field)
+        if value is not None and (not isinstance(value, str) or not value.strip()):
+            missing.append(field)
+    for field, choices in (("Sex", {"M", "F"}), ("Season", {"Summer", "Winter"})):
+        value = parsed.get(field)
+        if value is not None and (not isinstance(value, str) or value not in choices):
+            missing.append(field)
+    ranges = {
+        "Age": (5, 100), "Height": (80, 250), "Weight": (15, 300),
+        "Year": (1896, 2100), "PriorAthleteMedals": (0, 100),
+        "PriorGamesParticipated": (0, 50),
+    }
+    for field, (lower, upper) in ranges.items():
+        value = parsed.get(field)
+        if value is None:
+            continue
+        try:
+            numeric = float(value)
+        except (TypeError, ValueError):
+            missing.append(field)
+            continue
+        if isinstance(value, bool) or not math.isfinite(numeric) or not lower <= numeric <= upper:
+            missing.append(field)
+        elif field in {"Year", "PriorAthleteMedals", "PriorGamesParticipated"} and not numeric.is_integer():
+            missing.append(field)
+        else:
+            parsed[field] = numeric
+    out_of_scope = bool(re.search(r"\b(hire|salary|income|diabetes|employee|company)\b", str(parsed).lower()))
+    return missing, out_of_scope
+
+
+def add_historical_event_rates(parsed: dict, history_lookup: pd.DataFrame) -> dict:
+    result = parsed.copy()
+    year = int(float(parsed["Year"]))
+    past = history_lookup.loc[
+        (history_lookup["Season"] == parsed["Season"])
+        & (history_lookup["Event"] == parsed["Event"])
+        & (history_lookup["Year"] < year)
+    ]
+    event = past.loc[past["Region"] == "__ALL__"]
+    regional = past.loc[past["Region"] == parsed["Region"]]
+
+    def rate(rows: pd.DataFrame) -> float:
+        entries = int(rows["EntryCount"].sum())
+        return float(rows["MedalCount"].sum() / entries) if entries else 0.0
+
+    result["PriorEventMedalRate"] = rate(event)
+    result["PriorRegionEventMedalRate"] = rate(regional)
+    return result
+
+
+def parse_with_llm(text: str) -> dict:
+    if os.getenv("OLYMPIC_LLM_BACKEND", "nebius") == "local":
+        root = Path(__file__).resolve().parent.parent
+        python = os.getenv("OLYMPIC_LLM_PYTHON")
+        if not python:
+            raise RuntimeError("Set OLYMPIC_LLM_PYTHON to the fine-tuning environment's Python executable.")
+        completed = subprocess.run(
+            [python, str(root / "src" / "local_llm.py"), "parse", "--config", str(root / "configs" / "llm.yaml")],
+            input=json.dumps({"text": text}, ensure_ascii=False),
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            cwd=root,
+            check=False,
+            timeout=300,
+        )
+        if completed.returncode:
+            raise RuntimeError(f"Local language model failed: {completed.stderr.strip()}")
+        parsed = json.loads(completed.stdout)
+        if not isinstance(parsed, dict):
+            raise ValueError("Local language model did not return a JSON object.")
+        return parsed
+    api_key = os.getenv("NEBIUS_API_KEY")
+    if not api_key or OpenAI is None:
+        return parse_athlete_query(text)
+    client = OpenAI(
+        api_key=api_key,
+        base_url=os.getenv("NEBIUS_BASE_URL", "https://api.tokenfactory.ai/v1"),
+    )
+    response = client.chat.completions.create(
+        model=os.getenv("NEBIUS_MODEL", "meta-llama/Llama-3.3-70B-Instruct"),
+        temperature=0,
+        response_format={"type": "json_object"},
+        messages=[
+            {"role": "system", "content": (
+                "Extract Olympic athlete-event features as JSON. "
+                "Return keys Sex, Age, Height, Weight, Region, Year, Season, City, Sport, Event, "
+                "PriorAthleteMedals, PriorGamesParticipated. "
+                "Use null for missing values. Sex must be M or F. Season must be Summer or Winter."
+            )},
+            {"role": "user", "content": text},
+        ],
+    )
+    content = response.choices[0].message.content
+    if not content:
+        raise ValueError("Nebius returned an empty feature-parsing response.")
+    return json.loads(content)
+
+
+def generate_llm_response(result: dict) -> str:
+    if os.getenv("OLYMPIC_LLM_BACKEND", "nebius") == "local":
+        if result["status"] == "predicted":
+            return (
+                f"The model predicts {result['prediction']} with "
+                f"{result['probability']:.1%} medal score. "
+                "This is a historical statistical estimate, not a guarantee."
+            )
+        return result["message"]
+    api_key = os.getenv("NEBIUS_API_KEY")
+    if not api_key or OpenAI is None:
+        if result["status"] == "predicted":
+            return (
+                f"The model predicts {result['prediction']} with "
+                f"{result['probability']:.1%} medal probability. "
+                "This is a historical statistical estimate, not a guarantee."
+            )
+        return result["message"]
+    client = OpenAI(
+        api_key=api_key,
+        base_url=os.getenv("NEBIUS_BASE_URL", "https://api.tokenfactory.ai/v1"),
+    )
+    response = client.chat.completions.create(
+        model=os.getenv("NEBIUS_MODEL", "meta-llama/Llama-3.3-70B-Instruct"),
+        temperature=0.2,
+        messages=[
+            {"role": "system", "content": "Explain the Olympic medal model result clearly and mention limitations."},
+            {"role": "user", "content": str(result)},
+        ],
+    )
+    content = response.choices[0].message.content
+    if not content:
+        raise ValueError("Nebius returned an empty response explanation.")
+    return content
+
+
+def predict_from_query(
+    text: str,
+    model_path: str | Path,
+    history_path: str | Path | None = None,
+) -> dict:
+    lowered = text.lower()
+    if re.search(r"\b(hire|salary|income|diabetes|employee|company)\b", lowered):
+        return {"status": "out_of_scope", "message": "This application only predicts Olympic medal outcomes."}
+    parsed = parse_with_llm(text)
+    missing, out_of_scope = validate_athlete_input(parsed)
+    if out_of_scope:
+        return {"status": "out_of_scope", "message": "This application only predicts Olympic medal outcomes."}
+    if missing:
+        return {
+            "status": "incomplete",
+            "missing": missing,
+            "message": "Please provide or correct: " + ", ".join(missing) + ".",
+            "parsed": parsed,
+        }
+    if os.getenv("OLYMPIC_LLM_BACKEND", "nebius") == "local":
+        return {
+            "status": "confirmation_required",
+            "message": "Review and confirm the extracted details before predicting.",
+            "parsed": parsed,
+        }
+    return predict_from_fields(parsed, model_path, history_path)
+
+
+def predict_from_fields(parsed: dict, model_path: str | Path, history_path: str | Path | None = None) -> dict:
+    parsed = parsed.copy()
+    missing, out_of_scope = validate_athlete_input(parsed)
+    if out_of_scope:
+        return {"status": "out_of_scope", "message": "This application only predicts Olympic medal outcomes."}
+    if missing:
+        return {
+            "status": "incomplete",
+            "missing": missing,
+            "message": "Please provide or correct: " + ", ".join(missing) + ".",
+            "parsed": parsed,
+        }
+    model_path = Path(model_path)
+    if history_path is None:
+        history_path = model_path.parent.parent / "data" / "processed" / "history_lookup.csv"
+    history_lookup = pd.read_csv(history_path)
+    parsed = add_historical_event_rates(parsed, history_lookup)
+    model = joblib.load(model_path)
+    frame = pd.DataFrame([{key: parsed[key] for key in REQUIRED_FIELDS} | {
+        "PriorEventMedalRate": parsed["PriorEventMedalRate"],
+        "PriorRegionEventMedalRate": parsed["PriorRegionEventMedalRate"],
+    }])
+    probability = float(model.predict_proba(frame)[0, 1])
+    threshold = getattr(model, "prediction_threshold_", 0.5)
+    prediction = int(probability >= threshold)
+    return {
+        "status": "predicted",
+        "parsed": parsed,
+        "prediction": "Medal" if prediction else "No Medal",
+        "probability": probability,
+    }
+

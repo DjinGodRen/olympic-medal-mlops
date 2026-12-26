@@ -1,0 +1,15 @@
+base_model: Qwen/Qwen2.5-0.5B-Instruct
+adapter_path: models/olympic_llm_adapter
+train_csv: data/processed/train.csv
+validation_csv: data/processed/validation.csv
+seed: 42
+train_examples: 384
+validation_examples: 16
+max_length: 384
+max_steps: 96
+gradient_accumulation_steps: 4
+learning_rate: 0.0002
+lora_rank: 8
+lora_alpha: 16
+lora_dropout: 0.05
+max_new_tokens: 220

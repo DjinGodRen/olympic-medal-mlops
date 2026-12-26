@@ -1,0 +1,25 @@
+Sex,Age,Height,Weight,Region,Year,Season,City,Sport,Event,PriorAthleteMedals,PriorGamesParticipated,PriorEventMedalRate,PriorRegionEventMedalRate,MedalBinary
+M,20,180,75,United States,2016,Summer,Rio de Janeiro,Swimming,100m Freestyle,0,0,0.12,0.2,1
+F,21,170,60,United States,2016,Summer,Rio de Janeiro,Swimming,100m Freestyle,0,0,0.12,0.2,0
+M,22,175,68,United States,2016,Summer,Rio de Janeiro,Swimming,100m Freestyle,0,0,0.12,0.2,1
+F,23,168,58,United States,2016,Summer,Rio de Janeiro,Swimming,100m Freestyle,0,0,0.12,0.2,0
+M,24,185,82,United States,2016,Summer,Rio de Janeiro,Swimming,100m Freestyle,0,0,0.12,0.2,1
+F,25,165,55,United States,2016,Summer,Rio de Janeiro,Swimming,100m Freestyle,0,0,0.12,0.2,0
+M,26,182,80,United States,2016,Summer,Rio de Janeiro,Swimming,100m Freestyle,0,0,0.12,0.2,1
+F,27,168,58,United States,2016,Summer,Rio de Janeiro,Swimming,100m Freestyle,0,0,0.12,0.2,0
+M,28,177,70,United States,2016,Summer,Rio de Janeiro,Swimming,100m Freestyle,0,0,0.12,0.2,1
+F,29,172,62,United States,2016,Summer,Rio de Janeiro,Swimming,100m Freestyle,0,0,0.12,0.2,0
+M,30,188,82,United States,2016,Summer,Rio de Janeiro,Swimming,100m Freestyle,0,0,0.12,0.2,1
+F,31,162,52,United States,2016,Summer,Rio de Janeiro,Swimming,100m Freestyle,0,0,0.12,0.2,0
+M,20,180,75,United States,2020,Summer,Tokyo,Swimming,200m Freestyle,0,0,0.12,0.2,1
+F,21,170,60,United States,2020,Summer,Tokyo,Swimming,200m Freestyle,0,0,0.12,0.2,0
+M,22,175,68,United States,2020,Summer,Tokyo,Swimming,200m Freestyle,0,0,0.12,0.2,1
+F,23,168,58,United States,2020,Summer,Tokyo,Swimming,200m Freestyle,0,0,0.12,0.2,0
+M,24,185,82,United States,2020,Summer,Tokyo,Swimming,200m Freestyle,0,0,0.12,0.2,1
+F,25,165,55,United States,2020,Summer,Tokyo,Swimming,200m Freestyle,0,0,0.12,0.2,0
+M,26,182,80,United States,2020,Summer,Tokyo,Swimming,200m Freestyle,0,0,0.12,0.2,1
+F,27,168,58,United States,2020,Summer,Tokyo,Swimming,200m Freestyle,0,0,0.12,0.2,0
+M,28,177,70,United States,2020,Summer,Tokyo,Swimming,200m Freestyle,0,0,0.12,0.2,1
+F,29,172,62,United States,2020,Summer,Tokyo,Swimming,200m Freestyle,0,0,0.12,0.2,0
+M,30,188,82,United States,2020,Summer,Tokyo,Swimming,200m Freestyle,0,0,0.12,0.2,1
+F,31,162,52,United States,2020,Summer,Tokyo,Swimming,200m Freestyle,0,0,0.12,0.2,0

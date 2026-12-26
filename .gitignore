@@ -1,0 +1,13 @@
+__pycache__/
+.pytest_cache/
+.venv/
+.venv-llm/
+venv/
+.env
+*.py[cod]
+/data/raw/*.csv
+/data/processed/
+/models/
+/mlruns/
+/reports/
+*.zip

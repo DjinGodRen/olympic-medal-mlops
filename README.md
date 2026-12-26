@@ -204,7 +204,7 @@ The suite contains **eight tests**: four preprocessing, two model, and two inter
 7. Natural-language parsing and invalid or out-of-scope inputs.
 8. Historical lookup, local extraction, and the confirmation requirement.
 
-An earlier run was reported as **16 tests passed** before related checks were consolidated; individual results from that run are not available in the current records. The eight current tests run independently and do not load the published model files or make LLM API calls. One local run passed in **3.55 seconds**, compared with **3.48 seconds** for the previous five-test suite on the same machine. These single-run timings are not guarantees; CI dependency installation and imports also contribute to startup time.
+The eight current tests run independently and do not load the published model files or make LLM API calls. One local run passed in **3.55 seconds**, compared with **3.48 seconds** for the previous five-test suite on the same machine. These single-run timings are not guarantees; CI dependency installation and imports also contribute to startup time.
 
 ## Repository structure
 

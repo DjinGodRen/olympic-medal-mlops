@@ -113,7 +113,7 @@ We verified a local prediction using the fallback parser. A live Nebius call and
 
 ## 9. Balancing test requirements and runtime
 
-You asked to reduce the suite from 16 tests to five and document the choices. Related assertions were consolidated:
+You asked to reduce the suite to five tests and document the choices. Related assertions were consolidated:
 
 1. Natural-language parsing, incomplete and out-of-scope requests, and history lookup.
 2. Random Forest prediction shape and fixture performance, plus threshold selection.
@@ -123,7 +123,7 @@ You asked to reduce the suite from 16 tests to five and document the choices. Re
 
 The reduced suite passed locally: **5 tests passed**. The previously observed run was about 2.8 seconds in the available environment; GitHub startup and dependency installation can take longer.
 
-**Tradeoff:** combining assertions into fewer tests reduces the test count but not necessarily startup time, and a failure can hide later assertions in the same test. The original capstone rubric separately requests at least four preprocessing tests, two model tests, and two interface tests. We therefore split the retained checks into **eight tests**: the minimum satisfying those stated counts. The tests use small fixtures rather than loading the full dataset or published models. See the README for their current coverage and the earlier run's available results.
+**Tradeoff:** combining assertions into fewer tests reduces the test count but not necessarily startup time, and a failure can hide later assertions in the same test. The original capstone rubric separately requests at least four preprocessing tests, two model tests, and two interface tests. We therefore split the retained checks into **eight tests**: the minimum satisfying those stated counts. The tests use small fixtures rather than loading the full dataset or published models. See the README for their current coverage.
 
 ## 10. What to learn from the process
 

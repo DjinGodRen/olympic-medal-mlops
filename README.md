@@ -35,11 +35,12 @@ Configure the LLM key locally:
 
 ```text
 NEBIUS_API_KEY=your-key
-NEBIUS_BASE_URL=https://api.tokenfactory.ai/v1
+NEBIUS_BASE_URL=https://api.tokenfactory.nebius.com/v1
 NEBIUS_MODEL=meta-llama/Llama-3.3-70B-Instruct
 ```
 
 For LLM-free testing, leave `NEBIUS_API_KEY` unset. The interface will use a deterministic parser and response fallback.
+If an existing `.env` or deployment environment sets `NEBIUS_BASE_URL`, update it separately; it overrides the application default. See the [Nebius quickstart](https://docs.tokenfactory.nebius.com/quickstart) for the current endpoint.
 
 ### Separately fine-tuned local language model
 

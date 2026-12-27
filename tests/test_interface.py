@@ -53,6 +53,38 @@ def test_consistency_checks_allow_valid_and_unknown_games():
     assert normalized["Event"] == "Swimming Men's 100 metres Freestyle"
 
 
+@pytest.mark.parametrize(
+    ("configured_url", "expected_url"),
+    [
+        (None, "https://api.tokenfactory.nebius.com/v1"),
+        ("https://example.test/v1", "https://example.test/v1"),
+    ],
+)
+def test_nebius_clients_use_configured_endpoint(monkeypatch, configured_url, expected_url):
+    from src.interface import generate_llm_response
+
+    urls = []
+
+    class FakeOpenAI:
+        def __init__(self, *, api_key, base_url):
+            urls.append(base_url)
+            self.chat = SimpleNamespace(completions=self)
+
+        def create(self, **kwargs):
+            return SimpleNamespace(choices=[SimpleNamespace(message=SimpleNamespace(content="{}"))])
+
+    monkeypatch.setenv("NEBIUS_API_KEY", "test-key")
+    monkeypatch.delenv("OLYMPIC_LLM_BACKEND", raising=False)
+    if configured_url is None:
+        monkeypatch.delenv("NEBIUS_BASE_URL", raising=False)
+    else:
+        monkeypatch.setenv("NEBIUS_BASE_URL", configured_url)
+    monkeypatch.setattr("src.interface.OpenAI", FakeOpenAI)
+    parse_with_llm("test")
+    generate_llm_response({"status": "incomplete", "message": "test"})
+    assert urls == [expected_url, expected_url]
+
+
 def test_parser_extracts_complete_sample(monkeypatch):
     monkeypatch.delenv("NEBIUS_API_KEY", raising=False)
     monkeypatch.delenv("OLYMPIC_LLM_BACKEND", raising=False)

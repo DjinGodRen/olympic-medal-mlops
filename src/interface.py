@@ -24,6 +24,7 @@ REQUIRED_FIELDS = (
     "City", "Sport", "Event", "PriorAthleteMedals", "PriorGamesParticipated",
 )
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
+NEBIUS_DEFAULT_BASE_URL = "https://api.tokenfactory.nebius.com/v1"
 
 
 @lru_cache(maxsize=1)
@@ -301,7 +302,7 @@ def parse_with_llm(text: str) -> dict:
         return parse_athlete_query(text)
     client = OpenAI(
         api_key=api_key,
-        base_url=os.getenv("NEBIUS_BASE_URL", "https://api.tokenfactory.ai/v1"),
+        base_url=os.getenv("NEBIUS_BASE_URL", NEBIUS_DEFAULT_BASE_URL),
     )
     response = client.chat.completions.create(
         model=os.getenv("NEBIUS_MODEL", "meta-llama/Llama-3.3-70B-Instruct"),
@@ -346,7 +347,7 @@ def generate_llm_response(result: dict) -> str:
         return result["message"]
     client = OpenAI(
         api_key=api_key,
-        base_url=os.getenv("NEBIUS_BASE_URL", "https://api.tokenfactory.ai/v1"),
+        base_url=os.getenv("NEBIUS_BASE_URL", NEBIUS_DEFAULT_BASE_URL),
     )
     response = client.chat.completions.create(
         model=os.getenv("NEBIUS_MODEL", "meta-llama/Llama-3.3-70B-Instruct"),

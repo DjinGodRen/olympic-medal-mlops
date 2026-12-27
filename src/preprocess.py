@@ -33,6 +33,11 @@ def build_event_examples(frame: pd.DataFrame) -> pd.DataFrame:
     return examples
 
 
+def build_games_catalog(frame: pd.DataFrame) -> pd.DataFrame:
+    columns = ["Year", "Season", "City"]
+    return frame[columns].dropna().drop_duplicates().sort_values(columns).reset_index(drop=True)
+
+
 def build_history_lookup(
     frame: pd.DataFrame,
     noc_regions: pd.DataFrame | None = None,
@@ -260,6 +265,9 @@ def main() -> None:
     event_examples_path = root / config["paths"]["event_examples"]
     event_examples_path.parent.mkdir(parents=True, exist_ok=True)
     build_event_examples(frame).to_csv(event_examples_path, index=False)
+    games_catalog_path = root / config["paths"]["games_catalog"]
+    games_catalog_path.parent.mkdir(parents=True, exist_ok=True)
+    build_games_catalog(frame).to_csv(games_catalog_path, index=False)
     for split_name, split in (("train", train), ("validation", validation), ("test", test)):
         split.drop(columns=[column for column in drop_columns if column in split.columns]).to_csv(
             output_dir / f"{split_name}.csv", index=False

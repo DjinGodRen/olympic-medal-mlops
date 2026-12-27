@@ -4,7 +4,7 @@ import pytest
 import yaml
 from pathlib import Path
 
-from src.preprocess import build_event_examples, clean_olympic_data, preprocess_data
+from src.preprocess import build_event_examples, build_games_catalog, clean_olympic_data, preprocess_data
 from src.train import build_pipeline
 
 
@@ -56,6 +56,11 @@ def test_cleaning_missing_values_and_binary_target(olympic_frame):
     assert len(examples) == 1
     assert examples.iloc[0]["Year"] == 2016
     assert examples.iloc[0]["City"] == "Rio de Janeiro"
+    games = build_games_catalog(pd.concat([earlier, olympic_frame]))
+    assert games.to_dict("records") == [
+        {"Year": 2012, "Season": "Summer", "City": "London"},
+        {"Year": 2016, "Season": "Summer", "City": "Rio de Janeiro"},
+    ]
 
 
 def test_preprocessing_pipeline_and_immutability(olympic_frame):

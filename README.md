@@ -89,15 +89,15 @@ The first request downloads the Qwen base model. Inference uses the CPU when an 
 
 ## DVC
 
-The uploaded CSVs are already DVC-tracked by pointer files. To make them available to other clones, configure a shared remote and push both files:
+The CSVs are DVC-tracked by pointer files, but no shared remote is configured, so `dvc pull` cannot retrieve them from this repository. Use the Kaggle download above, or configure an accessible shared remote and push both files:
 
 ```powershell
-dvc remote add -d storage C:\path\to\olympic-dvc-storage
+dvc remote add -d storage \\shared-server\olympic-dvc-storage
 dvc push
 git add .dvc/config data/raw/athlete_events.csv.dvc data/raw/noc_regions.csv.dvc
 ```
 
-Commit the `.dvc` pointer, never the raw CSV.
+The example requires a shared location accessible to everyone who needs the data. Commit the `.dvc` pointers and remote configuration, never the raw CSV or credentials.
 
 ## Run the pipeline
 
@@ -185,7 +185,7 @@ Training recorded a first loss of 0.196403 and a final loss of 0.000277 over 96 
 
 The user supplies an athlete description in plain English, including prior Olympic medal count and prior Games participation. Nebius AI Studio receives the text and returns structured athlete fields. The app derives event and region-event rates from the saved history lookup, then the trained model returns medal/no-medal probability. The LLM then explains the result and limitations.
 
-Missing fields produce a clarification request. Out-of-scope questions, such employment or medical questions, are rejected. Ambiguous or invalid numeric values should be corrected by clarifying questions rather than sent as predictions.
+Missing fields produce a clarification request. Out-of-scope questions, such employment or medical questions, are rejected. Ambiguous or invalid numeric values should be corrected by clarifying questions rather than sent as predictions. Events must use a dataset label and match their sport. For years in the dataset, season and city must match a recorded Games; years outside the dataset are not checked against a host catalog. Prior medals require at least one prior Games. These checks do not establish that an event was held at a particular Games.
 
 ### User-suggested improvements
 
@@ -195,7 +195,7 @@ Missing fields produce a clarification request. Out-of-scope questions, such emp
 - **Event guidance:** Open **Required details and event examples** in the app for descriptions of the required inputs and a selectable fictional question for each historical event in the dataset. The parser can recognize a `100 meter dash` as an Athletics event when the recorded sex is supplied. Historical examples use an actual Games and host city, but the event might not be contested today.
 - **Race times and national results:** These details are not currently model inputs. Supporting them in predictions would require trustworthy pre-event data, retraining, and a new evaluation; merely mentioning them does not affect the score.
 
-The tracked `data/event_examples.csv` catalog is rebuilt from the raw dataset by preprocessing. Review extracted fields before predicting; the local language model can still misread details. Olympic year, season, and host city must be supplied when missing.
+The tracked `data/event_examples.csv` and `data/games_catalog.csv` catalogs are rebuilt from the raw dataset by preprocessing. Review extracted fields before predicting; the local language model can still misread details. Olympic year, season, and host city must be supplied when missing.
 
 ## Testing
 
@@ -203,7 +203,7 @@ The tracked `data/event_examples.csv` catalog is rebuilt from the raw dataset by
 pytest tests/ -v
 ```
 
-The suite contains **eight tests**: four preprocessing, two model, and two interface tests. This is the minimum that matches the separately counted requirements described in the project notes. It retains the earlier checks while separating them into independently reported results:
+The suite covers preprocessing, model behavior, interface parsing, and consistency validation:
 
 1. Cleaning missing values and creating the binary target.
 2. Preprocessing, encoding, scaling, and input immutability.
@@ -213,8 +213,9 @@ The suite contains **eight tests**: four preprocessing, two model, and two inter
 6. Decision threshold selection on validation labels.
 7. Natural-language parsing and invalid or out-of-scope inputs.
 8. Historical lookup, local extraction, and the confirmation requirement.
+9. Games, sport-event, and prior-medal consistency checks for both prediction paths.
 
-The eight current tests run independently and do not load the published model files or make LLM API calls. One local run passed in **4.45 seconds**, compared with **3.48 seconds** for the previous five-test suite on the same machine. These single-run timings are not guarantees; CI dependency installation and imports also contribute to startup time.
+The tests do not load the published model files or make LLM API calls.
 
 ## Repository structure
 

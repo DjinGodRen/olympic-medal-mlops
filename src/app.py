@@ -46,6 +46,8 @@ with st.expander("Required details and event examples"):
         "contested, and USA is an illustrative region that may not have competed in every event. "
         "The classifier was trained on Games from 1960 through 2008, so examples outside that period "
         "may be less representative. Race times and non-Olympic results are not used by this model. "
+        "Events must match a dataset sport, and known Games years must match their season and recorded city. "
+        "Host cities for years outside the dataset are not checked. "
         "The language model can misread details; review its extraction before confirming."
     )
     if EXAMPLES_PATH.exists():

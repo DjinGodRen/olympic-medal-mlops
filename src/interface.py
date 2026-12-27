@@ -8,6 +8,7 @@ import json
 import math
 import subprocess
 from collections.abc import Mapping
+from functools import lru_cache
 from pathlib import Path
 
 import joblib
@@ -22,6 +23,21 @@ REQUIRED_FIELDS = (
     "Sex", "Age", "Height", "Weight", "Region", "Year", "Season",
     "City", "Sport", "Event", "PriorAthleteMedals", "PriorGamesParticipated",
 )
+DATA_DIR = Path(__file__).resolve().parent.parent / "data"
+
+
+@lru_cache(maxsize=1)
+def _consistency_catalogs() -> tuple[dict[str, tuple[str, str]], dict[tuple[int, str], dict[str, str]]]:
+    events = pd.read_csv(DATA_DIR / "event_examples.csv")
+    games = pd.read_csv(DATA_DIR / "games_catalog.csv")
+    event_sports = {
+        event.casefold(): (event, sport)
+        for event, sport in events[["Event", "Sport"]].itertuples(index=False, name=None)
+    }
+    game_cities: dict[tuple[int, str], dict[str, str]] = {}
+    for year, season, city in games[["Year", "Season", "City"]].itertuples(index=False, name=None):
+        game_cities.setdefault((year, season), {})[city.casefold()] = city
+    return event_sports, game_cities
 
 
 def make_example_question(event: Mapping[str, object]) -> str:
@@ -199,8 +215,43 @@ def validate_athlete_input(parsed: dict) -> tuple[list[str], bool]:
             missing.append(field)
         else:
             parsed[field] = numeric
+
+    event_sports, game_cities = _consistency_catalogs()
+    if "Event" not in missing:
+        event = parsed["Event"].strip()
+        match = event_sports.get(event.casefold())
+        if match is None:
+            missing.append("Event")
+        else:
+            parsed["Event"] = match[0]
+            if "Sport" not in missing:
+                if parsed["Sport"].strip().casefold() != match[1].casefold():
+                    missing.extend(["Sport", "Event"])
+                else:
+                    parsed["Sport"] = match[1]
+
+    if "Year" not in missing and "Season" not in missing:
+        year, season = int(parsed["Year"]), parsed["Season"]
+        if any(known_year == year for known_year, _ in game_cities):
+            cities = game_cities.get((year, season))
+            if cities is None:
+                missing.append("Season")
+            elif "City" not in missing:
+                city = cities.get(parsed["City"].strip().casefold())
+                if city is None:
+                    missing.append("City")
+                else:
+                    parsed["City"] = city
+
+    if (
+        "PriorAthleteMedals" not in missing
+        and "PriorGamesParticipated" not in missing
+        and parsed["PriorAthleteMedals"] > 0
+        and parsed["PriorGamesParticipated"] == 0
+    ):
+        missing.extend(["PriorAthleteMedals", "PriorGamesParticipated"])
     out_of_scope = bool(re.search(r"\b(hire|salary|income|diabetes|employee|company)\b", str(parsed).lower()))
-    return missing, out_of_scope
+    return list(dict.fromkeys(missing)), out_of_scope
 
 
 def add_historical_event_rates(parsed: dict, history_lookup: pd.DataFrame) -> dict:

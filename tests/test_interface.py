@@ -1,16 +1,56 @@
 import json
 import pandas as pd
+import pytest
 from pathlib import Path
 from types import SimpleNamespace
 
-from src.interface import add_historical_event_rates, make_example_question, parse_athlete_query, parse_with_llm, predict_from_query, validate_athlete_input
+from src.interface import add_historical_event_rates, make_example_question, parse_athlete_query, parse_with_llm, predict_from_fields, predict_from_query, validate_athlete_input
 
 
 COMPLETE_QUERY = (
     "A 24-year-old male, height 180 cm, weight 75 kg, country United States, "
-    "Summer, year 2016, sport Swimming, event 100m Freestyle, city Rio, "
+    "Summer, year 2016, sport Swimming, event \"Swimming Men's 100 metres Freestyle\", city Rio de Janeiro, "
     "previous Olympic medals 2, prior Olympic Games 3."
 )
+
+
+@pytest.mark.parametrize(
+    ("changes", "invalid_fields"),
+    [
+        ({"City": "London"}, {"City"}),
+        ({"Season": "Winter"}, {"Season"}),
+        ({"Sport": "Athletics"}, {"Sport", "Event"}),
+        ({"Event": "Unknown event"}, {"Event"}),
+        ({"PriorGamesParticipated": 0}, {"PriorAthleteMedals", "PriorGamesParticipated"}),
+    ],
+)
+def test_inconsistent_features_are_rejected(changes, invalid_fields, monkeypatch):
+    fields = parse_athlete_query(COMPLETE_QUERY) | changes
+    missing, _ = validate_athlete_input(fields)
+    assert invalid_fields <= set(missing)
+    result = predict_from_fields(fields, Path("does-not-exist.joblib"))
+    assert result["status"] == "incomplete"
+    assert invalid_fields <= set(result["missing"])
+    monkeypatch.setattr("src.interface.parse_with_llm", lambda _: fields)
+    result = predict_from_query(COMPLETE_QUERY, Path("does-not-exist.joblib"))
+    assert result["status"] == "incomplete"
+    assert invalid_fields <= set(result["missing"])
+
+
+def test_consistency_checks_allow_valid_and_unknown_games():
+    fields = parse_athlete_query(COMPLETE_QUERY)
+    assert validate_athlete_input(fields)[0] == []
+    assert validate_athlete_input(fields | {"Year": 2028, "City": "Los Angeles"})[0] == []
+    for city in ("Melbourne", "Stockholm"):
+        assert validate_athlete_input(
+            fields | {"Year": 1956, "City": city, "PriorAthleteMedals": 0, "PriorGamesParticipated": 0}
+        )[0] == []
+    assert validate_athlete_input(fields | {"PriorAthleteMedals": 4, "PriorGamesParticipated": 1})[0] == []
+    normalized = fields | {"City": "rio de janeiro", "Sport": "swimming", "Event": "swimming men's 100 metres freestyle"}
+    assert validate_athlete_input(normalized)[0] == []
+    assert normalized["City"] == "Rio de Janeiro"
+    assert normalized["Sport"] == "Swimming"
+    assert normalized["Event"] == "Swimming Men's 100 metres Freestyle"
 
 
 def test_parser_extracts_complete_sample(monkeypatch):

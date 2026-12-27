@@ -4,6 +4,7 @@ paths:
   processed_dir: data/processed
   history_lookup: data/processed/history_lookup.csv
   event_examples: data/event_examples.csv
+  games_catalog: data/games_catalog.csv
   model: models/olympic_medal_model.joblib
   metrics: reports/metrics.json
   experiment_comparison: reports/experiment_comparison.csv
